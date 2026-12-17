@@ -33,6 +33,7 @@
         <label for="apw">Password</label><input id="apw" type="password" autocomplete="current-password" required>
         <button type="submit">Sign in</button>
         <button type="button" class="link" id="aforgot">Forgotten password</button>
+        <button type="button" class="link" id="asignup">First time here? Create your account</button>
         <div class="msg" id="amsg" role="status"></div></form>`;
       const add = () => document.body.append(authEl);
       document.body ? add() : document.addEventListener('DOMContentLoaded', add);
@@ -77,13 +78,27 @@
     if (e.target.id !== 'authf') return;
     e.preventDefault();
     setMsg('Signing in…');
-    const { error } = await sb.auth.signInWithPassword({
-      email: document.getElementById('aem').value.trim(),
-      password: document.getElementById('apw').value
-    });
+    const email = document.getElementById('aem').value.trim(), password = document.getElementById('apw').value;
+    if (signupMode) {
+      if (password.length < 8) { setMsg('Use at least 8 characters for your password.'); return; }
+      setMsg('Creating your account…');
+      const r = await sb.auth.signUp({ email, password });
+      if (r.error) { setMsg(/not allowed|Database error/i.test(r.error.message) ? 'That email is not approved for this app.' : r.error.message); return; }
+      if (r.data.session) return;
+    }
+    const { error } = await sb.auth.signInWithPassword({ email, password });
     if (error) setMsg(error.message === 'Invalid login credentials' ? 'Wrong email or password.' : error.message);
   });
+  let signupMode = false;
   document.addEventListener('click', async e => {
+    if (e.target.id === 'asignup') {
+      signupMode = !signupMode;
+      authEl.querySelector('button[type=submit]').textContent = signupMode ? 'Create account' : 'Sign in';
+      e.target.textContent = signupMode ? 'Already have an account? Sign in' : 'First time here? Create your account';
+      authEl.querySelector('#apw').autocomplete = signupMode ? 'new-password' : 'current-password';
+      setMsg(signupMode ? 'Choose a password of at least 8 characters.' : '');
+      return;
+    }
     if (e.target.id === 'aforgot') {
       const email = document.getElementById('aem').value.trim();
       if (!email) { setMsg('Type your email first.'); return; }
@@ -123,10 +138,25 @@
     const set = listeners.get(col); if (!set || !set.size) return;
     let rows;
     try { rows = await fetchCol(col); } catch (e) { set.forEach(l => l.err && l.err(e)); return; }
+    if (col === 'jobs') {
+      const req = rows.filter(r => r.data && r.data.status === 'Request').map(r => r.id);
+      if (seenReq) {
+        const fresh = req.filter(id => !seenReq.has(id));
+        if (fresh.length) alertBooking(rows.find(r => r.id === fresh[0]).data, fresh.length);
+      }
+      seenReq = new Set(req);
+    }
     set.forEach(l => {
       if (l.doc) { const r = rows.find(x => x.id === l.doc); l.cb({ exists: !!r, data: () => (r ? r.data : undefined) }); }
       else l.cb(snap(rows));
     });
+  }
+  let seenReq = null;
+  function alertBooking(job, n) {
+    const d = document.createElement('div'); d.className = 'toast'; d.style.bottom = '24px'; d.style.background = '#f5b301'; d.style.color = '#1a1300'; d.style.fontWeight = '600';
+    d.textContent = n > 1 ? n + ' new booking requests from your website' : 'New booking: ' + (job.title || 'website request');
+    document.body.append(d); setTimeout(() => d.remove(), 6000);
+    try { navigator.vibrate && navigator.vibrate([120, 60, 120]); } catch (e) {}
   }
   const timers = {};
   const soon = col => { clearTimeout(timers[col]); timers[col] = setTimeout(() => notify(col), 250); };
