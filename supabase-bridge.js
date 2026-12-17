@@ -55,6 +55,7 @@
     auth: { persistSession: true, autoRefreshToken: true }
   });
   window.heatitSupabase = sb;
+  if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('/sw.js'); } catch (e) {} }
   // Ask the phone to keep the saved login, so Android doesn't clear it to free up space.
   try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
 
