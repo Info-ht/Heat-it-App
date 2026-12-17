@@ -27,7 +27,7 @@
     if (!authEl) {
       authEl = document.createElement('div'); authEl.id = 'auth';
       authEl.innerHTML = `<form id="authf" autocomplete="on">
-        <img src="apple-touch-icon.png" alt="">
+        <img src="https://heatitgasservicesltd.com/apple-touch-icon.png" alt="">
         <h1>Heat It Gas Services</h1>
         <label for="aem">Email</label><input id="aem" type="email" autocomplete="username" required>
         <label for="apw">Password</label><input id="apw" type="password" autocomplete="current-password" required>
