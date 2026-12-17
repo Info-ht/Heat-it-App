@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Heat It Gas Services</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1f2e5c">
+<link rel="icon" href="favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Heat It">
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="supabase-bridge.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16191c);--panel:light-dark(#d5dbe0,#262b30);--card:light-dark(#f1f3f5,#1e2226);--ink:light-dark(#0c0e10,#eef1f3);--mute:light-dark(#4f5862,#a0aab3);--line:light-dark(#c6cdd3,#363d44);--red:#e4521b;--navy:#1f2e5c;--ok:light-dark(#11643a,#58d08d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<style>
+#app{max-width:620px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+.bar{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;display:flex;align-items:center;gap:8px;padding:8px 12px;min-height:56px}
+.bar h2{font-size:19px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{width:44px;height:44px;border:0;background:none;color:inherit;display:grid;place-items:center;border-radius:10px}
+.ib:hover{background:#ffffff1a}
+.hero{background:var(--navy);color:#fff;padding:22px 18px 24px}
+.hero h1{font-size:clamp(26px,7vw,40px)}
+.brand{display:flex;gap:14px;align-items:center}.brand img{width:92px;height:92px;border-radius:18px;background:#fff;flex:none}
+.dlogo{width:110px;height:auto;display:block;margin-bottom:6px}
+.hero .sub{opacity:.92;margin-top:4px}
+.read{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:14px;margin-top:20px;align-items:stretch}
+.big{background:var(--red);border-radius:14px;padding:14px 16px}
+.big b{display:block;font:700 56px/1 "Inter Tight",sans-serif}
+.strips{display:grid;gap:8px}
+.strip{background:#ffffff26;border-radius:10px;padding:9px 12px;font-size:15px}
+.strip b{display:block;font-weight:600}
+main{flex:1;padding:14px 14px 90px}
+.menu{display:grid;gap:8px}
+.mi{display:flex;align-items:center;gap:14px;width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;min-height:56px}
+.mi:hover{border-color:var(--ink)}
+.mi svg{flex:none;color:var(--red)}
+.mi span{flex:1;font-weight:500}
+.mi em{font-style:normal;color:var(--mute);font-size:14px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.chip{font-size:13px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--panel);white-space:nowrap}
+.chip.red{background:var(--red);color:#fff}.chip.ok{background:var(--ok);color:var(--bg)}
+.item{display:block;width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+.item:hover{border-color:var(--ink)}
+.item .t{font-weight:600}.item .m{color:var(--mute);font-size:14px}
+.empty{color:var(--mute);padding:28px 4px;text-align:center}
+.tabs{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto}
+.tab{border:1px solid var(--line);background:none;border-radius:99px;padding:8px 14px;min-height:40px;white-space:nowrap}
+.tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+input,select,textarea{width:100%;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);min-height:46px}
+textarea{min-height:84px;resize:vertical}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 10px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:4px 12px 14px;margin:16px 0 0}
+legend{font:700 16px "Inter Tight",sans-serif;padding:0 6px}
+.btn{border:0;border-radius:10px;padding:12px 18px;min-height:46px;font-weight:600;background:var(--panel)}
+.btn.p{background:var(--red);color:#fff}.btn.d{background:none;border:1px solid var(--red);color:var(--red)}
+.btn.w{width:100%}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.acts .btn{flex:1 1 140px}
+.fab{position:fixed;bottom:18px;right:max(18px,calc(50% - 292px));z-index:6;height:56px;padding:0 22px;border-radius:28px;border:0;background:var(--red);color:#fff;font-weight:600;box-shadow:0 6px 18px #0005}
+.sec{font:700 18px "Inter Tight",sans-serif;margin:22px 0 8px}
+.note{font-size:13px;color:var(--mute)}
+[hidden]{display:none!important}
+.g2>div,.g3>div{display:flex;flex-direction:column;justify-content:flex-end}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tile{aspect-ratio:1/0.95;border:1px solid var(--line);background:var(--card);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:8px;text-align:center;font-size:14px;font-weight:600;line-height:1.2}
+.tile svg{color:var(--red)}.tile:hover{border-color:var(--ink)}
+.tile.hl{background:var(--red);color:#fff;border-color:var(--red)}.tile.hl svg{color:#fff}
+.prog{margin-bottom:6px}.pb{height:8px;border-radius:4px;background:var(--panel);overflow:hidden;margin-top:6px}.pb i{display:block;height:100%;background:var(--red)}
+.wnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.wnav .btn{flex:1 1 120px}
+.search{display:flex;gap:8px;align-items:center;background:var(--red);color:#fff;border-radius:12px;padding:6px 6px 6px 14px;margin-bottom:12px}
+.search input{border:0;background:#fff;color:#0c0e10}
+.msg{padding:10px 13px;border-radius:12px;margin:8px 0;white-space:pre-wrap;max-width:92%}
+.msg.u{background:var(--navy);color:#fff;margin-inline-start:auto}.msg.a{background:var(--card);border:1px solid var(--line)}
+.msg .src{display:block;font-size:13px;margin-top:8px}.msg .src a{color:inherit;display:block;overflow-wrap:anywhere}
+.chatbar{position:sticky;bottom:0;background:var(--bg);display:flex;gap:8px;padding:10px 0}
+a.lnk{color:var(--red);font-weight:600}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pcell{position:relative;display:grid;gap:4px}.pcell img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;background:var(--panel)}.pdel{position:absolute;top:4px;right:4px;background:#000a;color:#fff;width:36px;height:36px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:9;font-size:15px}
+</style>
+<div id="app"><div class="bar"><h2>Loading…</h2></div></div>
+<style>
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal .h{font-size:13px;color:var(--mute);text-align:center}
+.cd{aspect-ratio:1;border:1px solid var(--line);border-radius:9px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:15px;padding:0}
+.cd.o{opacity:.35}.cd.t{border:2px solid var(--red)}.cd.s{background:var(--ink);color:var(--bg)}
+.cd i{width:6px;height:6px;border-radius:3px;background:var(--red);margin-top:3px}
+.appl{background:var(--card);border-radius:10px;padding:2px 12px 12px;margin-top:10px;border:1px solid var(--line)}
+.appl h3{font-size:15px;margin-top:12px;display:flex;justify-content:space-between;align-items:center}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{flex:1;border:0;background:none;min-height:44px;font-weight:500}
+.seg button.on{background:var(--ink);color:var(--bg)}
+canvas.sig{width:100%;height:160px;border:1px dashed var(--mute);border-radius:10px;background:#fff;touch-action:none;display:block}
+.li{display:grid;grid-template-columns:minmax(0,1fr) 64px 96px 44px;gap:6px;align-items:center;margin-top:6px}
+.li input{padding:9px}
+.tot{margin-top:14px;display:grid;gap:4px;justify-items:end;font-size:16px}
+.tot b{font:700 26px "Inter Tight",sans-serif}
+.doc{background:#fff;color:#0c0e10;border-radius:12px;padding:18px;border:1px solid var(--line)}
+.doc h1{font-size:28px}
+.doc .red{color:var(--red)}
+.doc table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+.doc th,.doc td{text-align:start;padding:7px 6px;border-bottom:1px solid #d5dbe0;vertical-align:top}
+.doc .r{text-align:end}
+.doc img{max-width:240px;height:auto}.doc img.dlogo{width:110px}
+.res{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #d5dbe0;font-size:15px}
+.calc{background:var(--navy);color:#fff;border-radius:14px;padding:16px;margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.calc div b{display:block;font:700 34px/1.05 "Inter Tight",sans-serif}
+.calc div span{font-size:13px;opacity:.8}
+</style>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>ymd(new Date());
+const pd=s=>new Date(s+'T00:00');
+const addDays=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ymd(d)};
+const addYear=s=>{const d=pd(s);d.setFullYear(d.getFullYear()+1);d.setDate(d.getDate()-1);return ymd(d)};
+const fd=s=>s?pd(s).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'}):'';
+const gbp=n=>new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'}).format(+n||0);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const COLS=['customers','jobs','records','docs','forms','contacts','reminders','manuals'];
+const S={customers:[],jobs:[],records:[],docs:[],forms:[],contacts:[],reminders:[],manuals:[],settings:{company:'Heat It Gas Services Ltd',invTerms:'Payment is due within 24 hours of completion of the work. We allow up to 48 hours for payment to reach us. Any invoice not paid in full within 7 days of completion will be charged an additional late payment fee of £100.',gcalId:'primary',gcalFilter:'',vat:20,terms:1}};
+let db=null,stack=[{v:'home'}],E=null,ui={jobTab:'up',docTab:'quote',calM:today().slice(0,7),calD:today(),q:'',step:0,ms:'',bot:[],web:false};let sampler=null;
+const EDIT=new Set(['contacts','cust','job','rec','doc','settings','tools','form','contact','reminder','manual','search','bot']);
+
+try{const d=JSON.parse(localStorage.getItem('gasapp-v1')||'null');if(d)Object.assign(S,d)}catch(e){}
+const fixName=()=>{if(!S.settings.company||S.settings.company==='Your Company Gas Services')S.settings.company='Heat It Gas Services Ltd';if(S.settings.invTerms===undefined){S.settings.invTerms='Payment is due within 24 hours of completion of the work. We allow up to 48 hours for payment to reach us. Any invoice not paid in full within 7 days of completion will be charged an additional late payment fee of £100.';if(+S.settings.terms===14)S.settings.terms=1}};fixName();
+const lsSave=()=>{if(db)return;try{localStorage.setItem('gasapp-v1',JSON.stringify(S))}catch(e){}};
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),2200)}
+async function put(col,item){item.updated=Date.now();const a=S[col],i=a.findIndex(x=>x.id===item.id);if(i>=0)a[i]=item;else a.push(item);lsSave();if(db){try{await db.doc(col+'/'+item.id).set(clone(item))}catch(e){toast('Could not save: '+(e.message||e))}}}
+async function remove(col,id){S[col]=S[col].filter(x=>x.id!==id);lsSave();if(db){try{await db.doc(col+'/'+id).delete()}catch(e){toast('Could not delete')}}}
+async function saveSettings(){lsSave();if(db){try{await db.doc('settings/company').set(clone(S.settings))}catch(e){toast('Could not save settings')}}}
+const cust=id=>S.customers.find(c=>c.id===id);
+const cname=id=>cust(id)?.name||'No customer';
+const addrs=c=>c?[c.address,...String(c.props||'').split('\n')].map(s=>String(s||'').trim()).filter(Boolean):[];
+const nextNo=(col,pre,f=x=>true)=>pre+'-'+pad4(1+Math.max(0,...S[col].filter(f).map(x=>+String(x.no||'').split('-')[1]||0)));
+const pad4=n=>String(n).padStart(4,'0');
+const docTotals=d=>{const sub=(d.items||[]).reduce((s,i)=>s+(+i.qty||0)*(+i.price||0),0);const vat=sub*(+d.vat||0)/100;return{sub,vat,total:sub+vat}};
+
+const I={rec:'M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6',doc:'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6',cal:'M4 6h16v15H4zM4 10h16M8 3v5M16 3v5',cust:'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-7 7-7s7 3 7 7M17 4a4 4 0 0 1 0 7M22 21c0-3-2-6-5-7',pin:'M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12zM12 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',job:'M3 8h18v12H3zM8 8V5h8v3M3 13h18',tool:'M14 6a4 4 0 0 0 5 5l2 2-8 8-2-2a4 4 0 0 0-5-5L3 11l8-8z',set:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12l2-1-1-3-2 .5-1.5-1.5.5-2-3-1-1 2h-2l-1-2-3 1 .5 2L6 7.5 4 7 3 10l2 1v2l-2 1 1 3 2-.5 1.5 1.5-.5 2 3 1 1-2h2l1 2 3-1-.5-2 1.5-1.5 2 .5 1-3-2-1z',back:'M15 5l-7 7 7 7',drafts:'M4 4h16v16H4zM8 9h8M8 13h8M8 17h4',plus:'M12 5v14M5 12h14',bot:'M5 9h14v10H5zM12 5v4M9 13h.01M15 13h.01M9 16h6M3 13v2M21 13v2',bell:'M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0',book:'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h7',search:'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5',phone:'M5 3h4l2 5-3 2a11 11 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z',calc:'M6 3h12v18H6zM9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01',office:'M4 21V5h10v16M14 9h6v12M7 9h4M7 13h4M7 17h4',box:'M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8',x:'M6 6l12 12M18 6L6 18'};
+const ic=(k,s=24)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${I[k]}"/></svg>`;
+
+function nav(v,p){stack.push({v,p});E=null;ui.step=0;render();scrollTo(0,0)}
+function back(){if(stack.length>1)stack.pop();const t=top_();E=t.e||null;if(t.e){ui.step=t.step||0;delete t.e}render();scrollTo(0,0)}
+function swap(v,p){stack[stack.length-1]={v,p};E=null;ui.step=0;render();scrollTo(0,0)}
+const top_=()=>stack[stack.length-1];
+const bar=(t,extra='')=>`<div class="bar">${stack.length>1?`<button class="ib" data-a="back" aria-label="Back">${ic('back')}</button>`:''}<h2>${esc(t)}</h2>${extra}</div>`;
+const f=(...a)=>'<div>'+f0(...a)+'</div>';
+const f0=(k,lab,type='text',val,opts)=>{const v=val!==undefined?val:(getP(E,k)??'');if(type==='select')return`<label for="f-${k}">${lab}</label><select id="f-${k}" data-k="${k}" ${opts.rr?'data-rr':''}>${opts.list.map(o=>{const [ov,ot]=Array.isArray(o)?o:[o,o];return`<option value="${esc(ov)}" ${String(ov)===String(v)?'selected':''}>${esc(ot)}</option>`}).join('')}</select>`;if(type==='area')return`<label for="f-${k}">${lab}</label><textarea id="f-${k}" data-k="${k}">${esc(v)}</textarea>`;return`<label for="f-${k}">${lab}</label><input id="f-${k}" data-k="${k}" type="${type}" value="${esc(v)}" ${type==='number'?'inputmode="decimal" step="any"':''}>`};
+const getP=(o,p)=>p.split('.').reduce((a,k)=>a?.[k],o);
+const setP=(o,p,v)=>{const ks=p.split('.');const l=ks.pop();ks.reduce((a,k)=>a[k],o)[l]=v};
+const seg=(k,list)=>`<div class="seg">${list.map(o=>`<button type="button" data-a="seg" data-v="${esc(k)}|${esc(o)}" class="${getP(E,k)===o?'on':''}">${esc(o)}</button>`).join('')}</div>`;
+const custOpts=()=>[['','Choose customer…'],...S.customers.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(c=>[c.id,c.name])];
+
+const V={};
+V.home=()=>{
+  const t=today(),tj=S.jobs.filter(j=>j.date===t&&j.status!=='Cancelled').sort((a,b)=>(a.time||'').localeCompare(b.time||''));
+  const nx=S.jobs.filter(j=>(j.date>t||(j.date===t&&j.status==='Booked'))&&j.status==='Booked').sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))[0];
+  const due=S.records.filter(r=>r.status==='Complete'&&r.nextDue&&r.nextDue<=addDays(t,30)).length;
+  const owed=S.docs.filter(d=>d.kind==='invoice'&&d.status!=='Paid').reduce((s,d)=>s+docTotals(d).total,0);
+  const m=[['bot','bot','Boiler Bot',1],['toolbox','box','Tool Box'],['office','office','Office'],['calendar','cal','Calendar'],['jobs','job','Jobs'],['manuals','book','Manuals'],['formNew','rec','New form'],['customers','cust','Customers'],['reminders','bell','Reminders'],['docs','doc','Quotes and invoices'],['contacts','phone','Technical contacts'],['settings','set','Settings']];
+  return `<div class="hero"><div class="brand"><img src="logo.png" alt="Heat It Gas Services logo"><div><h1>${esc(S.settings.company)}</h1><div class="sub">${esc(fd(t))}${S.settings.engineer?' · '+esc(S.settings.engineer):''}</div></div></div>
+  <div class="read"><div class="big"><b>${tj.length}</b>job${tj.length===1?'':'s'} today</div><div class="strips">
+  <div class="strip"><b>Next job</b>${nx?esc((nx.date===t?'Today':fd(nx.date))+' '+(nx.time||'')+' · '+cname(nx.customerId)):'Nothing booked'}</div>
+  <div class="strip"><b>${due} certificate${due===1?'':'s'}</b>due in the next 30 days</div>
+  <div class="strip"><b>${gbp(owed)}</b>unpaid invoices</div></div></div></div>
+  <main>${mcpNS?gcBox():''}<div class="tiles" style="margin-top:4px">${m.filter(x=>x[0]!=='bot'||sampler).map(([v,i,t,h])=>`<button class="tile ${h?'hl':''}" data-a="go" data-v="${v}">${ic(i,30)}<span>${t}</span></button>`).join('')}</div>
+  ${!S.customers.length?`<div class="acts"><button class="btn w" data-a="sample">Add sample data to try it out</button></div>`:''}
+  <p class="note" style="margin-top:18px">${db?'Your data is saved securely online, so it\'s the same on every phone you sign in on.':'Data is saved in this browser only.'}</p></main>`};
+
+V.customers=()=>`${bar('Customers')}<main><input id="q" type="search" placeholder="Search name, phone or address" value="${esc(ui.q)}" aria-label="Search customers"><div id="list" style="margin-top:12px">${custList()}</div></main><button class="fab" data-a="go" data-v="cust">+ Customer</button>`;
+function custList(){const q=ui.q.toLowerCase();const l=S.customers.filter(c=>!q||[c.name,c.phone,c.address,c.props].join(' ').toLowerCase().includes(q)).sort((a,b)=>a.name.localeCompare(b.name));return l.length?l.map(c=>`<button class="item" data-a="go" data-v="cust" data-p="${c.id}"><div class="t">${esc(c.name)}</div><div class="m">${esc([c.phone,c.address].filter(Boolean).join(' · '))}</div></button>`).join(''):`<div class="empty">No customers yet.</div>`}
+V.cust=id=>{if(!E)E=clone(cust(id)||{id:uid(),name:'',phone:'',email:'',address:'',props:'',notes:''});const isNew=!cust(E.id);
+  const jobs=S.jobs.filter(j=>j.customerId===E.id).sort((a,b)=>b.date.localeCompare(a.date));
+  return `${bar(isNew?'New customer':E.name||'Customer')}<main>${f('name','Name')}<div class="g2">${f('phone','Phone','tel')}${f('email','Email','email')}</div>${f('address','Billing address','area')}${f('props','Other job addresses (one per line)','area')}${f('notes','Notes','area')}
+  <div class="acts"><button class="btn p" data-a="saveCust">Save</button>${isNew?'':`<button class="btn d" data-a="del" data-v="customers">Delete</button>`}</div>
+  ${isNew?'':`<div class="acts"><button class="btn" data-a="newFor" data-v="job">New job</button><button class="btn" data-a="newFor" data-v="formNew">New form</button><button class="btn" data-a="newFor" data-v="doc">New quote</button></div><div class="sec">Jobs</div>${jobs.length?jobs.map(jobItem).join(''):'<div class="note">No jobs yet.</div>'}`}</main>`};
+
+V.addresses=()=>{const l=S.customers.flatMap(c=>addrs(c).map(a=>({a,c}))).sort((x,y)=>x.a.localeCompare(y.a));return `${bar('Job addresses')}<main>${l.length?l.map(({a,c})=>{const r=S.records.filter(x=>x.address===a&&x.status==='Complete').sort((x,y)=>y.date.localeCompare(x.date))[0];return `<button class="item" data-a="go" data-v="cust" data-p="${c.id}"><div class="t">${esc(a)}</div><div class="m">${esc(c.name)}${r?' · Gas safety due '+esc(fd(r.nextDue)):''}</div></button>`}).join(''):'<div class="empty">Addresses appear here once you add customers.</div>'}</main>`};
+
+const stChip=s=>`<span class="chip ${s==='Done'||s==='Paid'||s==='Complete'||s==='Accepted'?'ok':s==='Booked'||s==='Sent'?'red':''}">${esc(s)}</span>`;
+const jobItem=j=>`<button class="item" data-a="go" data-v="job" data-p="${j.id}"><div class="row" style="justify-content:space-between"><div class="t">${esc(cust(j.customerId)?cname(j.customerId):(j.title||'No customer'))}</div>${stChip(j.status)}</div><div class="m">${esc(fd(j.date))} ${esc(j.time||'')} · ${esc(j.type)}${j.source?' · '+esc(j.source):''}</div><div class="m">${esc(j.address||'')}</div></button>`;
+V.jobs=()=>{const t=today();const l=S.jobs.filter(j=>ui.jobTab==='all'||(ui.jobTab==='up'?j.status==='Booked'||j.status==='In progress':j.status==='Done'||j.status==='Cancelled')).sort((a,b)=>ui.jobTab==='up'?(a.date+a.time).localeCompare(b.date+b.time):(b.date+b.time).localeCompare(a.date+a.time));
+  return `${bar('Jobs')}<main>${gcBox()}<div class="tabs">${[['up','Upcoming'],['done','Finished'],['all','All']].map(([k,n])=>`<button class="tab ${ui.jobTab===k?'on':''}" data-a="jobTab" data-v="${k}">${n}</button>`).join('')}</div>${l.length?l.map(jobItem).join(''):'<div class="empty">No jobs here.</div>'}</main><button class="fab" data-a="go" data-v="job">+ Job</button>`};
+const JT=['Annual service','Gas safety check','Breakdown','Repair','Boiler install','Quote visit','Other'];
+V.job=(id)=>{if(!E){const p=typeof id==='object'?id:{};E=clone(S.jobs.find(j=>j.id===id)||{id:uid(),customerId:p.customerId||'',address:'',date:p.date||today(),time:'09:00',type:'Annual service',status:'Booked',notes:''})}const isNew=!S.jobs.find(j=>j.id===E.id);const al=addrs(cust(E.customerId));if(al.length&&!al.includes(E.address))E.address=al[0];
+  return `${bar(isNew?'New job':'Job')}<main>${f('customerId','Customer','select',undefined,{list:custOpts(),rr:1})}${!S.customers.length?`<p class="note">Add a customer first. <button class="btn" data-a="go" data-v="cust">Add customer</button></p>`:''}${al.length?f('address','Job address','select',undefined,{list:al}):f('address','Job address')}${E.title?`<p class="note">From Google Calendar: ${esc(E.title)}</p>`:''}<div class="g2">${f('date','Date','date')}${f('time','Time','time')}</div>${f('type','Job type','select',undefined,{list:JT})}<label>Status</label>${seg('status',['Booked','In progress','Done','Cancelled'])}${f('notes','Notes','area')}
+  <div class="acts"><button class="btn p" data-a="saveJob">Save</button>${isNew?'':`<button class="btn d" data-a="del" data-v="jobs">Delete</button>`}</div>
+  ${isNew?'':`<div class="acts"><button class="btn" data-a="jobTo" data-v="rec">Fill in a form</button><button class="btn" data-a="jobTo" data-v="doc">Create invoice</button></div>`}</main>`};
+
+V.calendar=()=>{const [y,m]=ui.calM.split('-').map(Number);const first=new Date(y,m-1,1);const st=new Date(first);st.setDate(1-((first.getDay()+6)%7));const t=today();let cells='';
+  for(let i=0;i<42;i++){const d=new Date(st);d.setDate(st.getDate()+i);const s=ymd(d);const n=S.jobs.filter(j=>j.date===s&&j.status!=='Cancelled').length;cells+=`<button class="cd ${d.getMonth()!==m-1?'o':''} ${s===t?'t':''} ${s===ui.calD?'s':''}" data-a="calD" data-v="${s}" aria-label="${esc(fd(s))}, ${n} jobs">${d.getDate()}${n?'<i></i>':''}</button>`}
+  const dj=S.jobs.filter(j=>j.date===ui.calD).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
+  return `${bar('Calendar')}<main><div class="row" style="justify-content:space-between;margin-bottom:10px"><button class="ib" data-a="calM" data-v="-1" aria-label="Previous month">${ic('back')}</button><h3>${first.toLocaleDateString('en-GB',{month:'long',year:'numeric'})}</h3><button class="ib" data-a="calM" data-v="1" aria-label="Next month" style="transform:scaleX(-1)">${ic('back')}</button></div>
+  ${gcBox()}<div class="cal">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<div class="h">${d}</div>`).join('')}${cells}</div>
+  <div class="sec">${esc(fd(ui.calD))}</div>${dj.length?dj.map(jobItem).join(''):'<div class="note">No jobs on this day.</div>'}</main><button class="fab" data-a="calNew">+ Job this day</button>`};
+
+const REC_TYPES={lgsr:{name:'Domestic landlord gas safety record',short:'Landlord gas safety record',pre:'GSR',who:'Landlord / agent'},inspection:{name:'Gas inspection record',short:'Gas inspection record',pre:'GIR',who:'Customer'},leisure:{name:'Leisure industry landlord gas safety record',short:'Leisure industry gas safety record',pre:'LGS',who:'Landlord / site operator'}};
+const recT=r=>REC_TYPES[r?.variant]||REC_TYPES.lgsr;
+V.records=()=>{const l=S.records.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));return `${bar('Gas safety records')}<main>${l.length?l.map(r=>`<button class="item" data-a="go" data-v="${r.status==='Complete'?'recView':'rec'}" data-p="${r.id}"><div class="row" style="justify-content:space-between"><div class="t">${esc(r.no||'Draft')} · ${esc(cname(r.customerId))}</div>${stChip(r.status)}</div><div class="m">${esc(recT(r).short)} · ${esc(r.address||'')}</div><div class="m">Inspected ${esc(fd(r.date))}${r.nextDue?' · next due '+esc(fd(r.nextDue)):''}</div></button>`).join(''):'<div class="empty">No gas safety records yet.</div>'}</main><button class="fab" data-a="go" data-v="formNew">+ New form</button>`};
+const YNA=['Yes','No','N/A'],YN=['Yes','No'];
+const LOCS=['Kitchen','Utility room','Bathroom','En-suite','Cloakroom / WC','Bedroom','Living room','Lounge','Dining room','Hallway','Landing','Airing cupboard','Internal cupboard','Under stairs','Loft','Garage','Basement / cellar','Conservatory','Outdoor cupboard','External wall','Outbuilding / shed','Boiler room / plant room','Study / office','Porch'];
+const locField=(a,i)=>{const k='appliances.'+i+'.loc';const other=a.locOther||(a.loc&&!LOCS.includes(a.loc));return `<div><label for="f-${k}">Location</label><select id="f-${k}" data-k="${k}" data-loc data-rr><option value="">Choose…</option>${LOCS.map(o=>`<option ${!other&&a.loc===o?'selected':''}>${o}</option>`).join('')}<option value="__other" ${other?'selected':''}>Other (type it in)</option></select>${other?`<input data-k="${k}" value="${esc(a.loc)}" placeholder="Type the location" aria-label="Other location" style="margin-top:6px">`:''}</div>`};
+const FLUES=['Room sealed fan flue','Room sealed natural draught','Open flue','Flueless','Balanced flue','Conventional flue'];
+const ATYPES=['Boiler','Combi boiler','System boiler','Back boiler','Gas hob','Gas cooker','Gas oven','Range cooker','Gas fire','Water heater','Warm air heater','Tumble dryer','Other'];
+const FLUELESS=/hob|cooker|oven|tumble/i;
+const APP_RESET={make:'',model:'',gc:'',serial:'',pressure:'',heat:'',coLow:'',co2Low:'',ratioLow:'',coHigh:'',co2High:'',ratioHigh:''};
+const newApp=()=>({owned:'Yes',inspected:'Yes',loc:'',type:'',make:'',model:'',gc:'',serial:'',flue:'',pressure:'',heat:'',safety:'Yes',vent:'Yes',visFlue:'Yes',flueTest:'Yes',serviced:'Yes',visualOnly:'No',safe:'Yes',coLow:'',co2Low:'',ratioLow:'',coHigh:'',co2High:'',ratioHigh:'',defect:'',action:'',warn:'None'});
+const rat=(a,lh)=>String(a['ratio'+lh]||'').trim()||ratio(a['co'+lh],a['co2'+lh]);
+const ratio=(co,co2)=>{const a=parseFloat(co),b=parseFloat(co2);return a>=0&&b>0?(a/(b*10000)).toFixed(4):''};
+const sigBox=(k,label)=>`<label>${label}</label><canvas class="sig" data-k="${k}" aria-label="${esc(label)} pad"></canvas><div class="row" style="justify-content:space-between;margin-top:6px"><span class="note">Sign with your finger or mouse</span><button class="btn" data-a="clearSig" data-v="${k}">Clear</button></div>`;
+const bizBox=()=>{const s=S.settings;return `<div class="appl" style="padding:12px"><b>${esc(s.company)}</b><div class="m">${esc(s.address||'Add your business address in Settings').replace(/\n/g,', ')}</div><div class="m">${esc([s.phone,s.email].filter(Boolean).join(' · '))}</div><div class="m">${esc([s.gasSafe&&'Gas Safe reg. '+s.gasSafe,s.companyNo&&'Company no. '+s.companyNo,s.oftecCompany&&'OFTEC '+s.oftecCompany].filter(Boolean).join(' · ')||'')}</div></div>`};
+V.rec=id=>{if(!E){const p=typeof id==='object'?id:{};E=clone(S.records.find(r=>r.id===id)||{id:uid(),variant:p.variant||'lgsr',status:'Draft',customerId:p.customerId||'',address:p.address||'',jobId:p.jobId||'',date:today(),nextDue:'',appliances:[newApp()],tightness:'Pass',pipework:'Yes',ecv:'Yes',bonding:'Yes',alarm:'Yes',smoke:'Yes',defects:'',remedial:'',engineer:S.settings.engineer||'',gasSafe:S.settings.gasSafe||'',licence:S.settings.licence||'',sig:S.settings.sig||'',received:'',occupier:'',occPhone:'',rsig:'',notes:''})}
+  E.appliances.forEach(a=>{for(const[k,v]of Object.entries(newApp()))if(a[k]===undefined)a[k]=k==='warn'?'None':''});
+  const T=recT(E);const al=addrs(cust(E.customerId));const isNew=!S.records.find(r=>r.id===E.id);
+  if(!E.nextDue&&E.date)E.nextDue=addYear(E.date);
+  const P=['Pass','Fail','N/A'];
+  return `${bar(isNew?T.short:'Edit '+(E.no||'draft'))}<main>
+  <fieldset class="st"><legend>${T.who}</legend>${f('customerId',T.who,'select',undefined,{list:custOpts(),rr:1})}${E.customerId?`<div class="m" style="margin-top:6px">${esc([cust(E.customerId)?.address,cust(E.customerId)?.phone,cust(E.customerId)?.email].filter(Boolean).join(' · '))}</div>`:''}<div class="acts"><button class="btn" data-a="addCust">+ Add new customer</button></div></fieldset>
+  <fieldset class="st"><legend>Site details</legend>${E.customerId?`<div class="acts" style="margin-top:4px"><button class="btn" data-a="copyLL">Copy ${esc(T.who.toLowerCase().split(' /')[0])} details</button></div>`:''}<label for="pcq">Postcode</label><input id="pcq" value="${esc(E.postcode||'')}" placeholder="Start typing, e.g. SE1 4JB" autocomplete="off" autocapitalize="characters" aria-describedby="pcres"><div id="pcres">${pcRes(E.postcode||'')}</div>${f('address','Property address')}${al.length>1?`<label for="pickAddr">Or pick one of their saved addresses</label><select id="pickAddr" data-a2="pickAddr"><option value="">Choose…</option>${al.map(x=>`<option ${x===E.address?'selected':''}>${esc(x)}</option>`).join('')}</select>`:''}<div class="g2">${f('occupier','Tenant / occupier name')}${f('occPhone','Tenant contact number','tel')}</div>${f('ref','Your reference (optional)')}</fieldset>
+  <fieldset class="st"><legend>Registered business details</legend>${bizBox()}<div class="g2">${f('engineer','Engineer name')}${f('gasSafe','Gas Safe registration no.')}</div>${f('licence','Engineer Gas Safe licence (ID card) no.')}</fieldset>
+  <fieldset class="st"><legend>Appliances (${E.appliances.length})</legend>${E.appliances.map((a,i)=>{const k=n=>'appliances.'+i+'.'+n;return `<div class="appl"><h3>${i+1}. ${esc([a.loc,a.type].filter(Boolean).join(' ')||'Appliance')}${E.appliances.length>1?`<button class="ib" data-a="rmApp" data-v="${i}" aria-label="Remove appliance ${i+1}">${ic('x',20)}</button>`:''}</h3>
+  <div class="g2">${locField(a,i)}${(()=>{const kk=k('type');const opts=[...ATYPES];if(a.type&&!opts.includes(a.type))opts.unshift(a.type);return `<div><label for="f-${kk}">Appliance type</label><select id="f-${kk}" data-k="${kk}" data-apptype><option value="">Choose…</option>${opts.map(o=>`<option ${a.type===o?'selected':''}>${esc(o)}</option>`).join('')}</select></div>`})()}${f(k('make'),'Make')}${f(k('model'),'Model')}${f(k('gc'),'GC number')}${f(k('serial'),'Serial number')}</div>${f(k('flue'),'Flue type','select',undefined,{list:[['','Choose…'],...FLUES.map(x=>[x,x]),...(a.flue&&!FLUES.includes(a.flue)?[[a.flue,a.flue]]:[])]})}<label>Owned by landlord?</label>${seg(k('owned'),YNA)}<label>Appliance inspected?</label>${seg(k('inspected'),YN)}<div class="g2">${f(k('pressure'),'Operating pressure (mbar)','number')}${f(k('heat'),'Heat input (kW)','number')}</div>
+  <label>Safety device correct operation?</label>${seg(k('safety'),YNA)}<label>Ventilation provision satisfactory?</label>${seg(k('vent'),YNA)}<label>Visual condition of flue and termination satisfactory?</label>${seg(k('visFlue'),YNA)}<label>Flue performance passes checks?</label>${seg(k('flueTest'),YNA)}<label>Appliance serviced?</label>${seg(k('serviced'),YN)}<label>Visual inspection only?</label>${seg(k('visualOnly'),YN)}<label>Appliance safe to use?</label>${seg(k('safe'),YN)}
+  <h3 style="margin-top:14px">Combustion readings</h3><div class="note">1st reading (min / low)</div><div class="g3">${f(k('coLow'),'CO (ppm)','number')}${f(k('co2Low'),'CO2 (%)','number')}<div><label for="f-${k('ratioLow')}">Ratio</label><input id="f-${k('ratioLow')}" data-k="${k('ratioLow')}" type="number" inputmode="decimal" step="any" value="${esc(a.ratioLow||'')}" placeholder="${ratio(a.coLow,a.co2Low)}" aria-label="Low ratio"></div></div><div class="note" style="margin-top:8px">2nd reading (max / high)</div><div class="g3">${f(k('coHigh'),'CO (ppm)','number')}${f(k('co2High'),'CO2 (%)','number')}<div><label for="f-${k('ratioHigh')}">Ratio</label><input id="f-${k('ratioHigh')}" data-k="${k('ratioHigh')}" type="number" inputmode="decimal" step="any" value="${esc(a.ratioHigh||'')}" placeholder="${ratio(a.coHigh,a.co2High)}" aria-label="High ratio"></div></div></div>`}).join('')}
+  <div class="acts"><button class="btn" data-a="addApp">+ Add appliance</button></div></fieldset>
+  <fieldset class="st"><legend>Defects and actions</legend>${E.appliances.map((a,i)=>{const k=n=>'appliances.'+i+'.'+n;return `<div class="appl"><h3>${i+1}. ${esc([a.loc,a.type].filter(Boolean).join(' ')||'Appliance')}</h3>${f(k('defect'),'Defects identified','area')}${f(k('action'),'Remedial action taken','area')}<label>Warning notice issued</label>${seg(k('warn'),['None','ID','AR','NCS'])}</div>`}).join('')}${f('defects','Other defects (whole installation)','area')}</fieldset>
+  <fieldset class="st"><legend>Final checks</legend><label>Satisfactory gas tightness test?</label>${seg('tightness',P)}<label>Gas installation pipework satisfactory visual inspection?</label>${seg('pipework',YNA)}<label>Emergency control accessible?</label>${seg('ecv',YNA)}<label>Main protective equipotential bonding satisfactory?</label>${seg('bonding',YNA)}<label>CO alarm fitted and working?</label>${seg('alarm',YNA)}<label>Smoke / fire alarm fitted and working?</label>${seg('smoke',YNA)}</fieldset>
+  <fieldset class="st"><legend>Sign off</legend><div class="g2">${f('date','Inspection date','date')}${f('nextDue','Next inspection due by','date')}</div>${f('notes','Notes','area')}<div class="g2">${f('received','Received by (name)')}${f('rposition','Position','select',undefined,{list:['Tenant','Landlord','Agent','Homeowner','Other']})}</div>${sigBox('rsig','Receiver signature')}${sigBox('sig','Engineer signature')}<p class="note">This record documents the checks and tests required by the Gas Safety (Installation and Use) Regulations 1998 as amended. Some outcomes are from visual inspection only and are recorded where appropriate.</p></fieldset>
+  <div class="acts fin"><button class="btn p w" data-a="saveRec" data-v="Complete">Complete and sign off</button></div>${isNew?'':`<div class="acts"><button class="btn d" data-a="del" data-v="records">Delete</button></div>`}</main>`};
+const normPC=v=>String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+const fmtPC=v=>{const n=normPC(v);return n.length>4?n.slice(0,-3)+' '+n.slice(-3):n};
+const PCFULL=/^[A-Z]{1,2}\d[A-Z\d]?\d[A-Z]{2}$/;
+function knownAddrs(){const m=new Map();const add=(a,who)=>{a=String(a||'').trim();if(a&&!m.has(a))m.set(a,who||'')};S.customers.forEach(c=>addrs(c).forEach(a=>add(a,c.name)));S.records.forEach(r=>add(r.address,cname(r.customerId)));S.jobs.forEach(j=>add(j.address,cname(j.customerId)));S.forms.forEach(f=>add(f.address,cname(f.customerId)));return [...m]}
+function pcRes(q){const n=normPC(q);if(n.length<2)return '';const hits=knownAddrs().filter(([a])=>normPC(a).includes(n)).slice(0,8);const valid=PCFULL.test(n);
+  return `${hits.length?`<div class="note" style="margin:6px 0 4px">Saved addresses with this postcode:</div>${hits.map(([a,w],i)=>`<button type="button" class="item" data-a="pcPick" data-v="${esc(a)}" style="padding:9px 12px;margin-bottom:6px"><div class="t" style="font-weight:500">${esc(a)}</div>${w?`<div class="m">${esc(w)}</div>`:''}</button>`).join('')}`:`<div class="note" style="margin-top:4px">${valid?'No saved address with this postcode. Type the address below.':n.length>=5?'Keep typing, or check the postcode.':''}</div>`}`}
+const optBtns=(k,id)=>`<div class="acts"><button class="btn p" data-a="pdf" data-v="${k}|${id}">Download PDF</button><button class="btn" data-a="email" data-v="${k}|${id}">Email</button></div><div class="acts" style="margin-top:8px"><button class="btn" data-a="dup" data-v="${k}|${id}">Copy</button><button class="btn" data-a="${k==='rec'?'editRec':'editForm'}" data-v="${id}">Edit</button><button class="btn" data-a="toInvoice" data-v="${k}|${id}">Turn into invoice</button></div><div id="mailbox"></div>`;
+V.recView=id=>{const r=S.records.find(x=>x.id===id);if(!r)return `${bar('Record')}<main class="empty">Record not found.</main>`;const c=cust(r.customerId)||{},s=S.settings,T=recT(r);
+  const ok=r.appliances.every(a=>a.safe==='Yes')&&r.tightness!=='Fail';
+  return `${bar(r.no||'Record')}<main><div class="doc"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><h1>${esc(T.name)}</h1><div class="red" style="font-weight:600;margin-top:4px">${esc(r.no)}</div></div><div style="text-align:end;font-size:14px"><img class="dlogo" src="logo.png" alt="" style="margin-inline-start:auto"><b>${esc(s.company)}</b><br>${esc(s.phone||'')}${s.gasSafe?'<br>Gas Safe '+esc(s.gasSafe):''}</div></div>
+  <div class="g2" style="margin-top:14px;font-size:14px"><div><b>${esc(T.who)}</b><br>${esc(c.name)}<br>${esc(c.address||'').replace(/\n/g,'<br>')}</div><div><b>Property</b><br>${esc(r.address)}${r.occupier?'<br>Tenant: '+esc(r.occupier):''}</div></div>
+  <div class="res" style="margin-top:12px"><span>Inspection date</span><b>${esc(fd(r.date))}</b></div><div class="res"><span>Next inspection due by</span><b>${esc(fd(r.nextDue))}</b></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Location</th><th>Appliance</th><th>Flue</th><th>Safety device</th><th>Ventilation</th><th>Flue checks</th><th>Safe</th></tr></thead><tbody>${r.appliances.map(a=>`<tr><td>${esc(a.loc)}</td><td>${esc([a.type,a.make,a.model].filter(Boolean).join(' '))}</td><td>${esc(a.flue)}</td><td>${esc(a.safety)}</td><td>${esc(a.vent)}</td><td>${esc(a.flueTest)}</td><td><b class="${a.safe==='Yes'?'':'red'}">${esc(a.safe)}</b></td></tr>`).join('')}</tbody></table></div>
+  <div style="margin-top:12px">${[['Gas tightness test',r.tightness],['Pipework visual inspection',r.pipework],['Emergency control accessible',r.ecv],['Protective bonding',r.bonding],['CO alarm',r.alarm],['Smoke alarm',r.smoke]].map(([a,b])=>`<div class="res"><span>${a}</span><b class="${b==='Fail'||b==='No'?'red':''}">${esc(b||'—')}</b></div>`).join('')}</div>
+  <p style="font-weight:700" class="${ok?'':'red'}">${ok?'All appliances safe to use at the time of inspection.':'One or more items failed. See details above.'}</p>
+  <div style="margin-top:10px;font-size:14px"><b>Engineer:</b> ${esc(r.engineer)} · Gas Safe no. ${esc(r.gasSafe)}${r.received?'<br><b>Received by:</b> '+esc(r.received):''}</div></div>
+  ${optBtns('rec',r.id)}<div class="acts" style="margin-top:8px"><button class="btn" data-a="renewRec" data-v="${r.id}">Start next year's</button></div></main>`};
+
+V.docs=()=>{const l=S.docs.filter(d=>d.kind===ui.docTab).sort((a,b)=>(b.date||'').localeCompare(a.date||''));return `${bar('Quotes and invoices')}<main><div class="tabs">${[['quote','Quotes'],['invoice','Invoices']].map(([k,n])=>`<button class="tab ${ui.docTab===k?'on':''}" data-a="docTab" data-v="${k}">${n}</button>`).join('')}</div>${l.length?l.map(d=>`<button class="item" data-a="go" data-v="docView" data-p="${d.id}"><div class="row" style="justify-content:space-between"><div class="t">${esc(d.no)} · ${esc(cname(d.customerId))}</div>${stChip(d.status)}</div><div class="row" style="justify-content:space-between"><span class="m">${esc(fd(d.date))}</span><b>${gbp(docTotals(d).total)}</b></div></button>`).join(''):`<div class="empty">No ${ui.docTab}s yet.</div>`}</main><button class="fab" data-a="go" data-v="doc">+ New</button>`};
+V.doc=id=>{if(!E){const p=typeof id==='object'?id:{};E=clone(S.docs.find(d=>d.id===id)||{id:uid(),kind:p.kind||ui.docTab,no:'',customerId:p.customerId||'',jobId:p.jobId||'',date:today(),items:p.items||[{desc:'',qty:1,price:''}],vat:S.settings.vat??20,notes:'',status:'Draft'})}const isNew=!S.docs.find(d=>d.id===E.id);
+  return `${bar(isNew?'New '+E.kind:'Edit '+E.no)}<main>${isNew?`<label>Type</label>${seg('kind',['quote','invoice'])}`:''}${f('customerId','Customer','select',undefined,{list:custOpts()})}<div class="g2">${f('date','Date','date')}${f('vat','VAT %','number')}</div>
+  <div class="sec">Items</div><div class="li note"><span>Description</span><span>Qty</span><span>Price £</span><span></span></div>${E.items.map((it,i)=>`<div class="li"><input data-k="items.${i}.desc" value="${esc(it.desc)}" placeholder="e.g. Annual boiler service" aria-label="Item ${i+1} description"><input data-k="items.${i}.qty" type="number" inputmode="decimal" step="any" value="${esc(it.qty)}" aria-label="Quantity"><input data-k="items.${i}.price" type="number" inputmode="decimal" step="any" value="${esc(it.price)}" aria-label="Price"><button class="ib" data-a="rmItem" data-v="${i}" aria-label="Remove item">${ic('x',20)}</button></div>`).join('')}
+  <div class="acts" style="margin-top:8px"><button class="btn" data-a="addItem">+ Add item</button></div><div class="tot" id="tot"></div>${f('notes','Notes for the customer','area')}<label>Status</label>${seg('status',E.kind==='quote'?['Draft','Sent','Accepted','Declined']:['Draft','Sent','Paid'])}
+  <div class="acts"><button class="btn p" data-a="saveDoc">Save</button>${isNew?'':`<button class="btn d" data-a="del" data-v="docs">Delete</button>`}</div></main>`};
+const totHtml=d=>{const t=docTotals(d);return `<span>Subtotal ${gbp(t.sub)}</span><span>VAT (${+d.vat||0}%) ${gbp(t.vat)}</span><b>${gbp(t.total)}</b>`};
+V.docView=id=>{const d=S.docs.find(x=>x.id===id);if(!d)return `${bar('Document')}<main class="empty">Not found.</main>`;const c=cust(d.customerId)||{},s=S.settings,t=docTotals(d);
+  return `${bar(d.no)}<main><div class="doc"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><h1>${d.kind==='quote'?'Quote':'Invoice'}</h1><div class="red" style="font-weight:600">${esc(d.no)}</div><div style="font-size:14px;margin-top:6px">${esc(fd(d.date))}${d.kind==='invoice'?'<br>Due '+esc(fd(addDays(d.date,+(s.terms??1)))):'<br>Valid for 30 days'}</div></div><div style="text-align:end;font-size:14px"><img class="dlogo" src="logo.png" alt="" style="margin-inline-start:auto"><b>${esc(s.company)}</b><br>${esc(s.address||'').replace(/\n/g,'<br>')}<br>${esc(s.phone||'')}<br>${esc(s.email||'')}${s.vatNo?'<br>VAT no. '+esc(s.vatNo):''}</div></div>
+  <div style="margin-top:14px;font-size:14px"><b>For</b><br>${esc(c.name)}<br>${esc(c.address||'').replace(/\n/g,'<br>')}</div>
+  <table><thead><tr><th>Description</th><th class="r">Qty</th><th class="r">Price</th><th class="r">Total</th></tr></thead><tbody>${d.items.map(i=>`<tr><td>${esc(i.desc)}</td><td class="r">${esc(i.qty)}</td><td class="r">${gbp(i.price)}</td><td class="r">${gbp((+i.qty||0)*(+i.price||0))}</td></tr>`).join('')}</tbody></table>
+  <div class="tot">${totHtml(d)}</div>${d.notes?`<p style="font-size:14px">${esc(d.notes)}</p>`:''}${d.kind==='invoice'&&s.bank?`<p style="font-size:14px"><b>Pay to:</b> ${esc(s.bank)}</p>`:''}${s.invTerms?`<p style="font-size:13px"><b>Payment terms:</b> ${esc(s.invTerms)}</p>`:''}</div>
+  <div class="row" style="margin-top:10px">${stChip(d.status)}</div>
+  <div class="acts"><button class="btn p" data-a="pdf" data-v="doc|${d.id}">Download PDF</button><button class="btn" data-a="email" data-v="doc|${d.id}">Email</button></div><div id="mailbox"></div><div class="acts" style="margin-top:8px"><button class="btn" data-a="copyDoc" data-v="${d.id}">Copy as text</button><button class="btn" data-a="editDoc" data-v="${d.id}">Edit</button>${d.kind==='quote'?`<button class="btn" data-a="toInv" data-v="${d.id}">Turn into invoice</button>`:d.status!=='Paid'?`<button class="btn" data-a="paid" data-v="${d.id}">Mark paid</button>`:''}</div></main>`};
+
+
+
+let mcpNS=null;const GCS='Google Calendar';ui.gc={busy:false,msg:'',last:0};
+try{ui.gc.last=+localStorage.getItem('gc-last')||0}catch(e){}
+const gcOn=()=>{try{return localStorage.getItem('gc-on')==='1'}catch(e){return false}};
+const clean=v=>String(v||'').replace(/[^A-Za-z0-9]/g,'').slice(0,60);
+const strip=h=>{try{return (new DOMParser().parseFromString(String(h||'').replace(/<br\s*\/?>/gi,'\n'),'text/html').body.textContent||'').trim()}catch(e){return String(h||'')}};
+function gcErr(e){const c=e?.code;return c==='server_not_connected'?"Google Calendar isn't connected. Connect it in claude.ai Settings → Connectors, then tap Sync again.":c==='needs_reauth'?'Google Calendar needs signing in again. Reconnect it in claude.ai Settings → Connectors.':c==='not_in_manifest'?'Google Calendar was not allowed for this app. Tap Sync again and choose Allow.':c==='approval_required'?'Google Calendar needs your approval. Tap Sync again and choose Allow.':c==='selection_required'?'Choose which Google Calendar account to use when asked, then tap Sync again.':c==='blocked_by_policy'?'Reading Google Calendar is not available for this app.':c==='server_unavailable'?'Google Calendar did not answer. Try again in a minute.':c==='tool_error'?'Google Calendar said: '+String(e.message||'error').slice(0,200):c==='not_granted'||c==='capability_disabled'||c==='held_export'?(e.message||'Calendar sync only works when the app is opened in Claude.'):'Could not sync: '+String(e?.message||c||e).slice(0,200)}
+function buildInput(schema){const P=schema?.properties||{},req=schema?.required||[],inp={},now=new Date(),end=new Date(Date.now()+90*864e5);const back=new Date(Date.now()-7*864e5);
+  for(const [k,d] of Object.entries(P)){const l=k.toLowerCase().replace(/[_-]/g,'');const ty=d?.type;
+    if(l.includes('calendar')&&l.includes('id'))inp[k]=S.settings.gcalId||'primary';
+    else if(/^(timemin|start|starttime|from|after|mintime)/.test(l))inp[k]=back.toISOString();
+    else if(/^(timemax|end|endtime|to|until|before|maxtime)/.test(l))inp[k]=end.toISOString();
+    else if(/(maxresults|limit|pagesize|count)/.test(l)&&(ty==='integer'||ty==='number'))inp[k]=Math.min(d.maximum||250,250);
+    else if(/(singleevents|expand)/.test(l)&&ty==='boolean')inp[k]=true;
+    else if(l==='orderby'&&Array.isArray(d.enum)&&d.enum.includes('startTime'))inp[k]='startTime';}
+  const miss=req.filter(k=>!(k in inp));return{inp,miss}}
+function findEvents(p){if(typeof p==='string'){try{p=JSON.parse(p)}catch(e){return null}}if(Array.isArray(p))return p;if(p&&typeof p==='object'){for(const k of ['events','items','data','results','value'])if(Array.isArray(p[k]))return p[k];for(const v of Object.values(p)){if(Array.isArray(v)&&v.length&&typeof v[0]==='object')return v;if(v&&typeof v==='object'&&!Array.isArray(v)){const r=findEvents(v);if(r)return r}}}return null}
+const evStart=e=>{const s=e.start??e.startTime??e.start_time;if(!s)return null;if(typeof s==='string')return s;return s.dateTime||s.date_time||s.date||null};
+async function gcSync(manual){if(ui.gc.busy)return;if(!mcpNS){if(manual){ui.gc.msg='Calendar sync only works when the app is opened in Claude.';render()}return}
+  ui.gc.busy=true;ui.gc.msg='Syncing…';if(manual)render();
+  try{const lt=d=>ymd(d)+'T'+pad(d.getHours())+':'+pad(d.getMinutes())+':00';const inp={startTime:lt(new Date(Date.now()-7*864e5)),endTime:lt(new Date(Date.now()+90*864e5)),pageSize:250,orderBy:'startTime'};const cal=String(S.settings.gcalId||'').trim();if(cal&&cal!=='primary')inp.calendarId=cal;
+    let evs=[],tok='',pages=0;do{const res=await mcpNS.callTool(GCS,'list_events',tok?{...inp,pageToken:tok}:inp,{cache:false});let p=res.payload;if(typeof p==='string'){try{p=JSON.parse(p)}catch(e){p=null}}let pe=p&&Array.isArray(p.events)?p.events:findEvents(p);if(!pe&&p&&typeof p==='object'&&!p.events)pe=[];if(!pe)throw{message:"the calendar's answer could not be read"};evs.push(...pe);tok=p?.nextPageToken||'';pages++}while(tok&&pages<4);
+    if(!evs)throw{message:"the calendar's answer could not be read"};
+    const flt=String(S.settings.gcalFilter||'').trim().toLowerCase();let added=0,updated=0;
+    for(const e of evs){const st=evStart(e);if(!st||!/T\d/.test(st))continue;const title=String(e.summary||e.title||'Booking');const desc2=strip(e.description||e.body||'');
+      if(flt&&!(title+' '+desc2).toLowerCase().includes(flt))continue;
+      const d=new Date(st);if(isNaN(d))continue;const date=ymd(d),time=pad(d.getHours())+':'+pad(d.getMinutes());
+      const eid=String(e.id||e.eventId||e.event_id||e.iCalUID||(title+st));const jid='gc'+clean(eid);const ex=S.jobs.find(j=>j.id===jid);
+      const cancelled=String(e.status||'').toLowerCase()==='cancelled';
+      if(ex){if(ex.date!==date||ex.time!==time||(cancelled&&ex.status!=='Cancelled')){await put('jobs',{...ex,date,time,status:cancelled?'Cancelled':ex.status});updated++}continue}
+      if(cancelled)continue;
+      const att=(e.attendees||[]).find(a=>!a.self&&!a.organizer&&!a.is_self&&!a.resource)||null;const em=String(att?.email||'').toLowerCase();const dn=(desc2.match(/^(?:customer|name|client)\s*:\s*(.+)$/im)||[])[1];const nm=String(att?.displayName||att?.display_name||'').trim()||(dn||'').trim()||(em?em.split('@')[0]:'');
+      const phone=(desc2.match(/(?:\+44\s?|0)(?:\d[\s-]?){9,10}/)||[''])[0].trim();const pcl=desc2.split('\n').map(x=>x.trim()).find(x=>/\b[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}\b/i.test(x))||'';const loc=String(e.location||'').trim()||pcl.replace(/^address\s*:\s*/i,'');
+      let c=nm?S.customers.find(x=>(em&&String(x.email||'').toLowerCase()===em)||(x.name||'').toLowerCase()===nm.toLowerCase()):null;
+      if(!nm){c=null}else if(!c){c={id:em?'ce'+clean(em):'cn'+clean(nm+eid),name:nm,phone,email:em,address:loc,props:'',notes:'Added from a Google Calendar booking'};await put('customers',c)}
+      else if(c&&loc&&!addrs(c).includes(loc)){c={...c,props:(c.props?c.props+'\n':'')+loc};await put('customers',c)}
+      const type=JT.find(t=>title.toLowerCase().includes(t.toLowerCase()))||(/service/i.test(title)?'Annual service':/safety|cp12|lgsr|inspection/i.test(title)?'Gas safety check':/install/i.test(title)?'Boiler install':/break|fault|no heat|no hot/i.test(title)?'Breakdown':/repair|fix|leak/i.test(title)?'Repair':'Other');
+      await put('jobs',{id:jid,gcalId:eid,source:'Google Calendar',title,customerId:c?c.id:'',address:loc||c?.address||'',date,time,type,status:'Booked',notes:[title,desc2].filter(Boolean).join('\n')});added++}
+    ui.gc.last=Date.now();try{localStorage.setItem('gc-last',ui.gc.last);localStorage.setItem('gc-on','1')}catch(e){}
+    ui.gc.msg=added||updated?`${added} new booking${added===1?'':'s'}${updated?`, ${updated} updated`:''}`:'Up to date';if(added&&!manual)toast(ui.gc.msg+' from Google Calendar')}
+  catch(e){ui.gc.msg=gcErr(e)}ui.gc.busy=false;if(!EDIT.has(top_().v)||manual)render()}
+const gcBox=()=>`<div class="item" style="display:flex;align-items:center;gap:10px;justify-content:space-between"><div><div class="t">Google Calendar bookings</div><div class="m">${esc(ui.gc.msg||(ui.gc.last?'Last synced '+new Date(ui.gc.last).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):'Bring your calendar bookings in as jobs'))}</div></div><button class="btn p" data-a="gcSync" ${ui.gc.busy?'disabled':''}>${ui.gc.busy?'Syncing…':'Sync'}</button></div>`;
+
+const PF=['Pass','Fail','N/A'];
+const FORMS={
+ jobsheet:{name:'Jobsheet',pre:'JS',secs:[['Work carried out',[['arrival','Arrival time','time'],['depart','Departure time','time'],['work','Work carried out','area'],['parts','Parts used','area'],['further','Further work needed','area'],['complete','Job complete','yn']]]]},
+ warning:{name:'Gas warning / advice notice',pre:'WN',secs:[['Appliance',[['location','Appliance location'],['appliance','Appliance type or part of installation'],['make','Make'],['model','Model'],['serial','Serial number']]],['Diagnosis',[['class','Is the appliance','select',['A - Immediately Dangerous (ID)','B - At Risk (AR) - turned off','C - At Risk (AR) - left on']],['fault','Fault found','area'],['action','Action taken','select',['Disconnected and labelled','Turned off and labelled','Left on with the customer\'s agreement','Customer refused permission to disconnect']],['reported','Reported to the gas emergency service / RIDDOR where required','yn']]],['Customer advice',[['advice','Advice given to the customer','area'],['custName','Name of person told']]]]},
+ ncs:{name:'Not to current standards notice',pre:'NCS',secs:[['Installation',[['location','Location'],['appliance','Appliance or part of installation'],['make','Make'],['model','Model']]],['Details',[['details','What is not to current standards','area'],['advice','Advice given','area'],['custName','Name of person told']]]]},
+ service:{name:'Maintenance service record',pre:'SR',secs:[['Appliance',[['type','Appliance type','select',['Boiler','Fire','Cooker','Water heater','Warm air heater','Other']],['make','Make'],['model','Model'],['gc','GC number'],['serial','Serial number'],['loc','Location']]],['Readings',[['pressure','Working pressure (mbar)','number'],['heat','Heat input (kW)','number'],['co','Flue gas CO (ppm)','number'],['co2','CO2 (%)','number'],['ratio','CO/CO2 ratio','number'],['sys','System pressure (bar)','number']]],['Checks',[['burner','Burner cleaned and checked','pf'],['hex','Heat exchanger','pf'],['seals','Seals and gaskets','pf'],['cond','Condensate trap and pipe','pf'],['flue','Flue','pf'],['vent','Ventilation','pf'],['safety','Safety devices','pf'],['safe','Safe to use','yn'],['notes','Notes','area']]]]},
+ cylinder:{name:'Hot water cylinder checklist',pre:'HW',secs:[['Cylinder',[['make','Make'],['model','Model'],['cap','Capacity (litres)','number'],['ctype','Type','select',['Unvented','Vented','Thermal store']]]],['Checks',[['prv','Pressure reducing valve','pf'],['ev','Expansion vessel charge','pf'],['tpr','Temperature and pressure relief valve','pf'],['tundish','Tundish and discharge pipe','pf'],['stat','Thermostats','pf'],['cut','High-limit cut-out','pf'],['inlet','Incoming water pressure (bar)','number'],['notes','Notes','area']]]]},
+ powerflush:{name:'Powerflushing checklist',pre:'PF',secs:[['System',[['stype','System type','select',['Combi','System boiler (sealed)','Open vented','Heat pump']],['rads','Number of radiators','number'],['filter','Magnetic filter fitted','yn'],['tdsB','TDS before flush (ppm)','number']]],['Flush',[['chem','Cleaning chemical used'],['hours','Time taken (hours)','number'],['tdsA','TDS after flush (ppm)','number'],['cold','Cold spots cleared','yn'],['balanced','Radiators balanced','yn'],['inhib','Inhibitor added (brand)'],['pressure','System pressure after (bar)','number'],['notes','Notes','area']]]]},
+ flush:{name:'System flushing certificate',pre:'SF',secs:[['Flush',[['method','Method','select',['Powerflush','Mains pressure flush','Gravity flush','Chemical clean only']],['cleaner','Cleaner used'],['inhib','Inhibitor added'],['tdsB','TDS before (ppm)','number'],['tdsA','TDS after (ppm)','number'],['filter','Magnetic filter fitted or cleaned','yn'],['notes','Notes','area']]]]},
+ legionella:{name:'Legionella risk assessment',pre:'LR',secs:[['Water system',[['tanks','Cold water storage tank present','yn'],['tankc','Tank condition and lid fitted','pf'],['hw','Hot water temperature at outlet (°C)','number'],['cw','Cold water temperature at outlet (°C)','number'],['dead','Dead legs or little-used outlets','yn'],['shower','Shower heads cleaned and descaled','pf'],['risk','Overall risk','select',['Low','Medium','High']],['actions','Recommended actions','area']]]]},
+ letterhead:{name:'Letterhead',pre:'LH',letter:true,secs:[['Letter',[['subject','Subject'],['body','Letter','area']]]]}
+};
+const FORM_ORDER=['jobsheet','lgsr','warning','inspection','leisure','cylinder','legionella','ncs','service','powerflush','flush','letterhead'];
+const fld=([k,l,t,o])=>t==='pf'?`<label>${l}</label>${seg('v.'+k,PF)}`:t==='yn'?`<label>${l}</label>${seg('v.'+k,['Yes','No'])}`:t==='select'?f('v.'+k,l,'select',undefined,{list:['',...o]}):f('v.'+k,l,t||'text');
+const formName=k=>REC_TYPES[k]?.name||FORMS[k]?.name||'Form';
+V.formNew=p=>`${bar('Create a new form')}<main><p class="note" style="margin-top:0">Select a form</p><div class="menu">${FORM_ORDER.map(k=>`<button class="mi" data-a="newForm" data-v="${k}">${ic(k==='warning'||k==='ncs'?'bell':k==='letterhead'?'doc':'rec')}<span>${esc(formName(k))}</span></button>`).join('')}</div></main>`;
+V.form=id=>{if(!E){const p=typeof id==='object'?id:{};E=clone(S.forms.find(x=>x.id===id)||{id:uid(),type:p.type,status:'Draft',customerId:p.customerId||'',address:p.address||'',jobId:p.jobId||'',date:today(),v:{},engineer:S.settings.engineer||'',gasSafe:S.settings.gasSafe||'',sig:S.settings.sig||'',rname:'',rsig:''})}
+  const F=FORMS[E.type];const al=addrs(cust(E.customerId));if(E.customerId&&al.length&&!al.includes(E.address))E.address=al[0];const isNew=!S.forms.find(x=>x.id===E.id);
+  return `${bar(F.name)}<main><fieldset class="st"><legend>${F.letter?'Recipient':'Customer and property'}</legend>${f('customerId','Customer','select',undefined,{list:custOpts(),rr:1})}${al.length?f('address',F.letter?'Address':'Job address','select',undefined,{list:al}):f('address',F.letter?'Address':'Job address')}${f('date','Date','date')}<div class="acts"><button class="btn" data-a="addCust">+ Add new customer</button></div></fieldset>
+  ${F.secs.map(([t,fs])=>`<fieldset class="st"><legend>${esc(t)}</legend>${fs.map(fld).join('')}</fieldset>`).join('')}
+  ${PHOTO_FORMS.has(E.type)?photoBox():''}
+  <fieldset class="st"><legend>Sign off</legend><div class="g2">${f('engineer',F.letter?'Your name':'Engineer name')}${F.letter?'':f('gasSafe','Gas Safe registration no.')}</div>${F.letter?'':f('rname','Received by (name)')+sigBox('rsig','Receiver signature')}${sigBox('sig',F.letter?'Signature':'Engineer signature')}</fieldset>
+  <div class="acts fin"><button class="btn p w" data-a="saveForm" data-v="Complete">Complete form</button></div>${isNew?'':`<div class="acts"><button class="btn d" data-a="del" data-v="forms">Delete</button></div>`}</main>`};
+let assetsNS=null;const PHOTO_FORMS=new Set(['warning','ncs']);
+const photoSrc=p=>p.id?'/_blob/'+encodeURIComponent(p.id):(p.data&&/^data:image\/jpeg;base64,/.test(p.data)?p.data:'');
+const shrink=(file,max,q)=>new Promise((res,rej)=>{const url=URL.createObjectURL(file);const im=new Image();im.onload=()=>{const sc=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);c.toBlob(b=>b?res({blob:b,data:c.toDataURL('image/jpeg',q)}):rej(new Error('Could not read the photo')),'image/jpeg',q)};im.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('That file is not a photo this phone can read'))};im.src=url});
+const photoBox=()=>{const ph=E.photos||[];return `<fieldset class="st"><legend>Photos (${ph.length})</legend><p class="note" style="margin-top:0">Add photos of the fault, label or appliance. They print on the notice.</p><div class="pgrid">${ph.map((p,i)=>`<div class="pcell"><img src="${esc(photoSrc(p))}" alt="Photo ${i+1}"><button class="ib pdel" data-a="rmPhoto" data-v="${i}" aria-label="Remove photo ${i+1}">${ic('x',18)}</button><input data-k="photos.${i}.cap" value="${esc(p.cap||'')}" placeholder="Caption (optional)" aria-label="Caption for photo ${i+1}"></div>`).join('')}</div><label class="btn w" style="display:flex;align-items:center;justify-content:center;margin-top:10px;cursor:pointer">${ic('plus',20)}&nbsp;Add photos<input type="file" id="phin" accept="image/*" multiple hidden></label><p class="note" id="phmsg"></p></fieldset>`};
+async function addPhotos(files){const msg=$('#phmsg');E.photos=E.photos||[];let n=0;for(const f of files){if(E.photos.length>=8){toast('Up to 8 photos per notice');break}try{if(msg)msg.textContent='Adding photo '+(n+1)+'…';if(assetsNS){const {blob}=await shrink(f,1400,0.72);const r=await assetsNS.upload(blob,{type:'image/jpeg'});E.photos.push({id:r.id,cap:''})}else{const {data}=await shrink(f,800,0.6);E.photos.push({data,cap:''})}n++}catch(e){toast(e?.code==='too_large'?'That photo is too big':e?.code==='quota_or_state'?'Photo storage is full':e?.code==='not_granted'?'Photos can only be added by the app owner':'Could not add the photo: '+(e?.message||e))}}if(n)toast(n+' photo'+(n>1?'s':'')+' added');render()}
+const fval=(x,t)=>x===undefined||x===''?'—':String(x);
+V.formView=id=>{const r=S.forms.find(x=>x.id===id);if(!r)return `${bar('Form')}<main class="empty">Not found.</main>`;const F=FORMS[r.type],c=cust(r.customerId)||{},s=S.settings;
+  return `${bar(r.no||F.name)}<main><div class="doc"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><h1>${esc(F.letter?(r.v.subject||'Letter'):F.name)}</h1><div class="red" style="font-weight:600;margin-top:4px">${esc(r.no)}</div><div style="font-size:14px;margin-top:6px">${esc(fd(r.date))}</div></div><div style="text-align:end;font-size:14px"><img class="dlogo" src="logo.png" alt="" style="margin-inline-start:auto"><b>${esc(s.company)}</b><br>${esc(s.phone||'')}</div></div>
+  <div class="g2" style="margin-top:14px;font-size:14px"><div><b>${F.letter?'To':'Customer'}</b><br>${esc(c.name)}<br>${esc(c.phone||'')}</div><div><b>${F.letter?'Address':'Job address'}</b><br>${esc(r.address)}</div></div>
+  ${F.letter?`<div style="white-space:pre-wrap;margin-top:16px;font-size:15px">${esc(r.v.body||'')}</div>`:F.secs.map(([t,fs])=>`<h3 style="margin-top:16px;font-size:17px">${esc(t)}</h3>${fs.map(([k,l,ty])=>{const v=fval(r.v[k]);return ty==='area'?`<div style="padding:6px 0;border-bottom:1px solid #d5dbe0;font-size:15px"><span>${esc(l)}</span><div style="font-weight:600;white-space:pre-wrap">${esc(v)}</div></div>`:`<div class="res"><span>${esc(l)}</span><b class="${v==='Fail'||v==='No'&&k==='safe'?'red':''}">${esc(v)}</b></div>`}).join('')}`).join('')}
+  ${(r.photos||[]).length?`<h3 style="margin-top:16px;font-size:17px">Photos</h3><div class="pgrid">${r.photos.map((p,i)=>`<figure class="pcell" style="margin:0"><img src="${esc(photoSrc(p))}" alt="Photo ${i+1}">${p.cap?`<figcaption style="font-size:13px">${esc(p.cap)}</figcaption>`:''}</figure>`).join('')}</div>`:''}
+  <div style="margin-top:14px;font-size:14px"><b>${F.letter?'From':'Engineer'}:</b> ${esc(r.engineer)}${F.letter?'':' · Gas Safe no. '+esc(r.gasSafe)}${r.rname?'<br><b>Received by:</b> '+esc(r.rname):''}</div></div>
+  ${optBtns('form',r.id)}</main>`};
+const allForms=()=>[...S.records.map(r=>({...r,_k:'rec',_n:recT(r).short})),...S.forms.map(r=>({...r,_k:'form',_n:FORMS[r.type]?.name||'Form'}))].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+const formItem=r=>`<button class="item" data-a="openForm" data-v="${r._k}|${r.id}"><div class="row" style="justify-content:space-between"><div class="t">${esc(r._n)}</div>${stChip(r.status)}</div><div class="m">${esc(r.no||'Draft')} · ${esc(cname(r.customerId))} · ${esc(fd(r.date))}</div><div class="m">${esc(r.address||'')}</div></button>`;
+V.forms=()=>`${bar('Previous forms')}<main><input id="fq" type="search" placeholder="Search name, address or form" value="${esc(ui.fq||'')}" aria-label="Search forms"><div class="tabs" style="margin-top:10px">${[['month','By month'],['cust','By customer']].map(([k,n])=>`<button class="tab ${(ui.fBy||'month')===k?'on':''}" data-a="fBy" data-v="${k}">${n}</button>`).join('')}</div><div id="flist">${formList()}</div></main><button class="fab" data-a="go" data-v="formNew">+ New form</button>`;
+function formList(){const q=(ui.fq||'').toLowerCase();const l=allForms().filter(r=>!q||[r._n,r.no,cname(r.customerId),r.address].join(' ').toLowerCase().includes(q));if(!l.length)return '<div class="empty">No forms found.</div>';
+  const by=ui.fBy||'month';const g=new Map();for(const r of l){const key=by==='month'?(r.date||'').slice(0,7):cname(r.customerId);if(!g.has(key))g.set(key,[]);g.get(key).push(r)}
+  const keys=[...g.keys()];if(by==='cust')keys.sort((a,b)=>a.localeCompare(b));
+  return keys.map(k=>`<div class="sec">${esc(by==='month'?(k?new Date(k+'-01T00:00').toLocaleDateString('en-GB',{month:'long',year:'numeric'}):'No date'):k)} (${g.get(k).length})</div>${g.get(k).map(formItem).join('')}`).join('')}
+
+let pdfLibP=null;
+const PDF_SRC=['https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js','https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js','https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js'];
+const loadPdfLib=()=>pdfLibP||(pdfLibP=new Promise((res,rej)=>{if(window.PDFLib)return res(window.PDFLib);let i=0;const tryNext=()=>{if(i>=PDF_SRC.length){pdfLibP=null;return rej(new Error('the PDF tool did not load. Check your internet connection'))}const s=document.createElement('script');s.src=PDF_SRC[i++];s.crossOrigin='anonymous';s.onload=()=>window.PDFLib?res(window.PDFLib):tryNext();s.onerror=()=>{s.remove();tryNext()};document.head.append(s)};tryNext()}));
+const sa=v=>String(v??'').replace(/[₂²]/g,'2').replace(/³/g,'3').replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/…/g,'...').replace(/ /g,' ').replace(/\t/g,' ').replace(/[^\x0A\x20-\x7E\xA0-\xFF€•–—]/g,'');
+async function buildPdf(spec){const L=await loadPdfLib();const {PDFDocument,StandardFonts,rgb}=L;const doc=await PDFDocument.create();doc.setTitle(sa(spec.title+' '+(spec.no||'')));doc.setAuthor(sa(S.settings.company));
+  const F=await doc.embedFont(StandardFonts.Helvetica),B=await doc.embedFont(StandardFonts.HelveticaBold);
+  const NAVY=rgb(0.122,0.18,0.361),ORANGE=rgb(0.894,0.322,0.106),INK=rgb(0.05,0.06,0.07),GREY=rgb(0.42,0.46,0.5),LINE=rgb(0.8,0.83,0.86),PALE=rgb(0.93,0.95,0.97),WHITE=rgb(1,1,1);
+  let logo=null;try{const r=await fetch('logo.png');if(r.ok)logo=await doc.embedPng(await r.arrayBuffer())}catch(e){}
+  const W=595.28,H=841.89,M=30,CW=W-2*M;let page,y;
+  const wrap=(t,font,size,w)=>{const out=[];for(const para of sa(t).split('\n')){let line='';for(let word of para.split(' ')){while(font.widthOfTextAtSize(word,size)>w&&word.length>1){let i=word.length;while(i>1&&font.widthOfTextAtSize(word.slice(0,i),size)>w)i--;if(line){out.push(line);line=''}out.push(word.slice(0,i));word=word.slice(i)}const tt=line?line+' '+word:word;if(font.widthOfTextAtSize(tt,size)>w){out.push(line);line=word}else line=tt}out.push(line)}return out};
+  const txt=(t,x,yy,o={})=>page.drawText(sa(t),{x,y:yy,size:o.size||8.5,font:o.bold?B:F,color:o.color||INK});
+  const s=S.settings;
+  const header=()=>{page=doc.addPage([W,H]);y=H-M;let lx=M;if(logo){const h=54,w=logo.width*h/logo.height;page.drawImage(logo,{x:M,y:y-h,width:w,height:h});lx=M+w+12}
+    const rt=[s.company,...String(s.address||'').split('\n'),[s.phone,s.email].filter(Boolean).join('  '),[s.gasSafe&&'Gas Safe reg. '+s.gasSafe,s.companyNo&&'Company no. '+s.companyNo].filter(Boolean).join('  '),s.oftecCompany?'OFTEC '+s.oftecCompany:'',s.vatNo&&spec.vat?'VAT no. '+s.vatNo:''].filter(Boolean);
+    let ry=y-9;rt.forEach((l,i)=>{const fnt=i?F:B,sz=i?8:10.5;const w=fnt.widthOfTextAtSize(sa(l),sz);txt(l,W-M-w,ry,{size:sz,bold:!i});ry-=i?10.5:13});
+    y=Math.min(y-60,ry-2);page.drawRectangle({x:M,y:y-22,width:CW,height:22,color:NAVY});txt(spec.title,M+8,y-15.5,{size:12,bold:true,color:WHITE});
+    const right=[spec.no,spec.date&&fd(spec.date)].filter(Boolean).join('   ');if(right){const w=B.widthOfTextAtSize(sa(right),9.5);txt(right,W-M-8-w,y-15,{size:9.5,bold:true,color:WHITE})}y-=28};
+  const footer=()=>{const pages=doc.getPages();pages.forEach((p,i)=>{const t=sa(`${s.company}${s.gasSafe?'  ·  Gas Safe reg. '+s.gasSafe:''}  ·  Page ${i+1} of ${pages.length}`).replace(/·/g,'-');const w=F.widthOfTextAtSize(t,7);p.drawText(t,{x:(W-w)/2,y:16,size:7,font:F,color:GREY})})};
+  const need=h=>{if(y-h<34){header()}};
+  const secHead=t=>{need(38);page.drawRectangle({x:M,y:y-14,width:CW,height:14,color:PALE});page.drawRectangle({x:M,y:y-14,width:3,height:14,color:ORANGE});txt(t,M+8,y-10.2,{size:8.8,bold:true,color:NAVY});y-=16};
+  const isBad=(lab,v)=>/^(Fail|ID|AR)$/.test(String(v))||(String(v)==='No'&&!/visual only|serviced|reported|filter|cold|balanced|tank|dead|complete/i.test(lab||''));
+  const kv=(title,rows,cols=2)=>{rows=rows.filter(r=>r&&r[1]!==undefined&&r[1]!==null&&String(r[1])!=='');if(!rows.length)return;secHead(title);const cw=CW/cols,lw=cw*0.45;
+    for(let i=0;i<rows.length;i+=cols){const chunk=rows.slice(i,i+cols);const cells=chunk.map(([l,v])=>({l:wrap(l,F,7.5,lw-6),v:wrap(String(v),B,8,cw-lw-6),bad:isBad(l,v)}));const h=Math.max(...cells.map(c=>Math.max(c.l.length*8.6,c.v.length*9.6)))+4;need(h);
+      cells.forEach((c,j)=>{const x=M+j*cw;c.l.forEach((t,k)=>txt(t,x+4,y-8.5-k*8.6,{size:7.5,color:GREY}));c.v.forEach((t,k)=>txt(t,x+lw,y-8.5-k*9.6,{size:8,bold:true,color:c.bad?ORANGE:INK}))});y-=h;page.drawLine({start:{x:M,y},end:{x:M+CW,y},thickness:0.5,color:LINE})}y-=5};
+  const table=(title,head,rows,widths)=>{if(!rows.length)return;secHead(title);const tw=widths.reduce((a,b)=>a+b,0);const ws=widths.map(w=>w/tw*CW);
+    const drawHead=()=>{const hl=head.map((h,i)=>wrap(h,B,7,ws[i]-6));const hh=Math.max(...hl.map(l=>l.length))*8.3+5;need(hh+14);page.drawRectangle({x:M,y:y-hh,width:CW,height:hh,color:NAVY});let x=M;hl.forEach((l,i)=>{l.forEach((t,k)=>txt(t,x+3,y-8.5-k*8.5,{size:7,bold:true,color:WHITE}));x+=ws[i]});y-=hh};
+    drawHead();rows.forEach((r,ri)=>{const cl=r.map((c,i)=>wrap(String(c??''),F,7.5,ws[i]-6));const h=Math.max(...cl.map(l=>l.length))*8.8+4;if(y-h<34){header();drawHead()}if(ri%2)page.drawRectangle({x:M,y:y-h,width:CW,height:h,color:PALE});let x=M;cl.forEach((l,i)=>{const bad=isBad(head[i],r[i]);l.forEach((t,k)=>txt(t,x+3,y-8.5-k*8.8,{size:7.5,color:bad?ORANGE:INK,bold:bad}));x+=ws[i]});y-=h});page.drawLine({start:{x:M,y},end:{x:M+CW,y},thickness:0.5,color:LINE});y-=6};
+  const para=(title,t,size=8.5)=>{if(!String(t||'').trim())return;if(title)secHead(title);for(const l of wrap(t,F,size,CW-8)){need(size+3.5);txt(l,M+4,y-size,{size});y-=size+3.5}y-=6};
+  const banner=(t,color)=>{need(26);page.drawRectangle({x:M,y:y-20,width:CW,height:20,color:color||NAVY});const w=B.widthOfTextAtSize(sa(t),10.5);txt(t,M+(CW-w)/2,y-13.8,{size:10.5,bold:true,color:WHITE});y-=25};
+  const sigs=async items=>{items=items.filter(Boolean);if(!items.length)return;need(84);const cw=CW/items.length;for(let i=0;i<items.length;i++){const it=items[i],x=M+i*cw;txt(it.label,x+4,y-9,{size:7.5,color:GREY,bold:true});page.drawRectangle({x:x+4,y:y-62,width:cw-12,height:48,borderColor:LINE,borderWidth:0.6});if(it.img&&/^data:image\/png;base64,/.test(it.img)){try{const im=await doc.embedPng(it.img);const sc=Math.min((cw-20)/im.width,42/im.height);page.drawImage(im,{x:x+8,y:y-59,width:im.width*sc,height:im.height*sc})}catch(e){}}txt(it.name||'',x+4,y-72,{size:8,bold:true})}y-=80};
+  const photos=async items=>{items=items.filter(p=>photoSrc(p));if(!items.length)return;secHead('Photos');const cw=(CW-10)/2,mh=190;
+    for(let i=0;i<items.length;i+=2){const row=[];for(const p of items.slice(i,i+2)){try{const r=await fetch(photoSrc(p));const im=await doc.embedJpg(await r.arrayBuffer());row.push({im,cap:p.cap})}catch(e){row.push(null)}}
+      const hs=row.map(o=>o?Math.min(mh,o.im.height*cw/o.im.width):40);const rh=Math.max(...hs)+(row.some(o=>o&&o.cap)?14:4);need(rh);
+      row.forEach((o,j)=>{const x=M+j*(cw+10);if(!o){txt('Photo could not be loaded',x+4,y-14,{size:8,color:GREY});return}const sc=Math.min(cw/o.im.width,mh/o.im.height);const w=o.im.width*sc,h=o.im.height*sc;page.drawImage(o.im,{x:x+(cw-w)/2,y:y-h,width:w,height:h});if(o.cap)txt(wrap(o.cap,F,7.5,cw)[0],x,y-h-9,{size:7.5,color:GREY})});y-=rh+4}y-=4};
+  header();for(const b of spec.blocks){if(b.t==='kv')kv(b.title,b.rows,b.cols);else if(b.t==='table')table(b.title,b.head,b.rows,b.widths);else if(b.t==='text')para(b.title,b.text,b.size);else if(b.t==='banner')banner(b.text,b.alert?ORANGE:NAVY);else if(b.t==='sigs')await sigs(b.items);else if(b.t==='gap')y-=b.h||8;else if(b.t==='photos')await photos(b.items)}
+  footer();return await doc.save()}
+const yes=v=>v===undefined||v===''?'':v;
+function recSpec(r){const c=cust(r.customerId)||{},s=S.settings,T=recT(r);const A=r.appliances||[];const ok=A.every(a=>a.safe==='Yes')&&r.tightness!=='Fail';
+  return {title:T.name,no:r.no,date:r.date,blocks:[
+   {t:'kv',title:'Registered business / engineer',rows:[['Business',s.company],['Gas Safe registration',r.gasSafe||s.gasSafe],['Engineer',r.engineer],['Engineer licence no.',r.licence||s.licence],['Address',String(s.address||'').replace(/\n/g,', ')],['Phone',s.phone],['Email',s.email],['Company no.',s.companyNo]]},
+   {t:'kv',title:T.who,rows:[['Name',c.name],['Address',String(c.address||'').replace(/\n/g,', ')],['Phone',c.phone],['Email',c.email]]},
+   {t:'kv',title:'Site details',rows:[['Property address',r.address],['Tenant / occupier',r.occupier],['Tenant contact',r.occPhone],['Inspection date',fd(r.date)]]},
+   {t:'table',title:'Appliance details',head:['#','Location','Type','Make','Model','GC no.','Flue type','Op. pressure (mbar)','Heat input (kW)'],widths:[3,9,9,9,10,8,11,8,7],rows:A.map((a,i)=>[i+1,a.loc,a.type,a.make,a.model,a.gc,a.flue,a.pressure,a.heat])},
+   {t:'table',title:'Inspection results',head:['#','Safety device operation','Ventilation satisfactory','Flue visual condition','Flue performance','Serviced','Visual only','Safe to use'],widths:[3,10,10,10,10,8,8,8],rows:A.map((a,i)=>[i+1,a.safety,a.vent,yes(a.visFlue),a.flueTest,a.serviced,yes(a.visualOnly),a.safe])},
+   ...(A.some(a=>a.coLow||a.co2Low||a.coHigh||a.co2High||a.ratioLow||a.ratioHigh)?[{t:'table',title:'Combustion analysis',head:['#','Low CO (ppm)','Low CO2 (%)','Low ratio','High CO (ppm)','High CO2 (%)','High ratio'],widths:[3,10,10,10,10,10,10],rows:A.map((a,i)=>[i+1,a.coLow||'N/A',a.co2Low||'N/A',rat(a,'Low')||'N/A',a.coHigh||'N/A',a.co2High||'N/A',rat(a,'High')||'N/A'])}]:[]),
+   ...(A.some(a=>a.defect||a.action||(a.warn&&a.warn!=='None'))?[{t:'table',title:'Defects identified and remedial action',head:['#','Defects identified','Remedial action taken','Warning notice'],widths:[3,24,24,8],rows:A.filter(a=>a.defect||a.action||(a.warn&&a.warn!=='None')).map(a=>[A.indexOf(a)+1,a.defect,a.action,a.warn||'None'])}]:[]),
+   {t:'text',title:r.defects?'Other defects':'',text:r.defects},
+   {t:'kv',title:'Final checks',rows:[['Satisfactory gas tightness test',r.tightness],['Pipework visual inspection satisfactory',r.pipework],['Emergency control accessible',r.ecv],['Protective equipotential bonding satisfactory',r.bonding],['CO alarm fitted and working',r.alarm],['Smoke / fire alarm fitted and working',r.smoke]]},
+   {t:'text',title:r.notes?'Notes':'',text:r.notes},
+   {t:'banner',text:(ok?'All appliances safe to use at the time of inspection':'One or more items failed - see details above')+(r.nextDue?'   |   Next inspection due before '+fd(r.nextDue):''),alert:!ok},
+   {t:'sigs',items:[{label:'Engineer signature',name:r.engineer,img:r.sig},{label:'Received by',name:r.received,img:r.rsig}]},
+   {t:'text',size:6.8,text:'This record can be used to document the outcome of checks and tests required by the Gas Safety (Installation and Use) Regulations 1998 as amended. Some outcomes are the result of visual inspection only and are recorded where appropriate. Unless specifically recorded, no detailed inspection of the flue lining, construction or integrity has been performed. A copy of this record must be given to existing tenants within 28 days of the check and to new tenants before they move in.'}]}}
+function formSpec(r){const F=FORMS[r.type],c=cust(r.customerId)||{},s=S.settings;
+  if(F.letter)return {title:r.v.subject||'Letter',no:'',date:r.date,blocks:[{t:'kv',title:'To',rows:[['Name',c.name],['Address',r.address||String(c.address||'').replace(/\n/g,', ')]],cols:1},{t:'gap',h:6},{t:'text',text:r.v.body||'',size:10},{t:'sigs',items:[{label:'Yours sincerely',name:r.engineer+(s.company?', '+s.company:''),img:r.sig}]}]};
+  return {title:F.name,no:r.no,date:r.date,blocks:[{t:'kv',title:'Customer',rows:[['Name',c.name],['Phone',c.phone],['Job address',r.address],['Date',fd(r.date)]]},
+   ...F.secs.flatMap(([t,fs])=>{const short=fs.filter(x=>x[2]!=='area').map(([k,l])=>[l,fval(r.v[k])]);const long=fs.filter(x=>x[2]==='area'&&r.v[x[0]]);return [{t:'kv',title:t,rows:short},...long.map(([k,l])=>({t:'text',title:l,text:r.v[k]}))]}),
+   ...((r.photos||[]).length?[{t:'photos',items:r.photos}]:[]),
+   ...(r.type==='warning'?[{t:'text',size:7.5,title:'Important',text:'An unsafe situation has been found. Using an appliance or installation classed as Immediately Dangerous or At Risk could put lives at risk. Do not use it until it has been repaired by a Gas Safe registered engineer. If you smell gas or suspect carbon monoxide, call the National Gas Emergency Service on 0800 111 999.'}]:[]),
+   {t:'sigs',items:[{label:'Engineer signature',name:r.engineer+(r.gasSafe?' (Gas Safe '+r.gasSafe+')':''),img:r.sig},{label:'Received by',name:r.rname,img:r.rsig}]}]}}
+function docSpec(d){const c=cust(d.customerId)||{},s=S.settings,t=docTotals(d);
+  return {title:d.kind==='quote'?'Quote':'Invoice',no:d.no,date:d.date,vat:true,blocks:[{t:'kv',title:d.kind==='quote'?'Quote for':'Invoice to',rows:[['Name',c.name],['Address',String(c.address||'').replace(/\n/g,', ')],['Phone',c.phone],['Email',c.email],[d.kind==='quote'?'Valid for':'Payment due',d.kind==='quote'?'30 days':fd(addDays(d.date,+(s.terms??1)))]]},
+   {t:'table',title:'Items',head:['Description','Qty','Price','Total'],widths:[30,5,8,8],rows:(d.items||[]).map(i=>[i.desc,i.qty,gbp(i.price),gbp((+i.qty||0)*(+i.price||0))])},
+   {t:'kv',title:'Totals',cols:1,rows:[['Subtotal',gbp(t.sub)],['VAT ('+(+d.vat||0)+'%)',gbp(t.vat)],['Total',gbp(t.total)]]},
+   {t:'text',title:d.notes?'Notes':'',text:d.notes},{t:'text',title:d.kind==='invoice'&&s.bank?'Payment details':'',text:d.kind==='invoice'?s.bank:''},{t:'text',title:s.invTerms?'Payment terms':'',text:s.invTerms||''}]}}
+const specFor=(k,id)=>{if(k==='rec'){const r=S.records.find(x=>x.id===id);return r&&[recSpec(r),r]}if(k==='form'){const r=S.forms.find(x=>x.id===id);return r&&[formSpec(r),r]}const d=S.docs.find(x=>x.id===id);return d&&[docSpec(d),d]};
+const fileName=(spec,r)=>(sa([spec.no||spec.title,cname(r.customerId)].filter(Boolean).join(' ')).replace(/[^A-Za-z0-9 ._-]/g,'').replace(/\s+/g,' ').trim()||'document')+'.pdf';
+const PCRE=/\b([A-Z]{1,2}\d[A-Z\d]?)\s*(\d[A-Z]{2})\b/i;
+const splitAddr=a=>{a=String(a||'');const m=a.match(PCRE);const pc=m?(m[1]+' '+m[2]).toUpperCase():'';const rest=(m?a.replace(m[0],''):a).split(/[,\n]/).map(x=>x.trim()).filter(Boolean);return{lines:rest,pc}};
+async function buildRecPdf(r){const L=await loadPdfLib();const {PDFDocument,StandardFonts,rgb}=L;const doc=await PDFDocument.create();const T=recT(r);doc.setTitle(sa(T.name+' '+(r.no||'')));doc.setAuthor(sa(S.settings.company));
+  const F=await doc.embedFont(StandardFonts.Helvetica),B=await doc.embedFont(StandardFonts.HelveticaBold);
+  const NAVY=rgb(0.122,0.18,0.361),ORANGE=rgb(0.894,0.322,0.106),LAB=rgb(0.992,0.902,0.851),INK=rgb(0.05,0.06,0.07),WHITE=rgb(1,1,1),GREY=rgb(0.35,0.38,0.42);
+  let logo=null;try{const x=await fetch('logo.png');if(x.ok)logo=await doc.embedPng(await x.arrayBuffer())}catch(e){}
+  const W=841.89,H=595.28,M=22,CW=W-2*M;const page=doc.addPage([W,H]);const s=S.settings,c=cust(r.customerId)||{};const A=r.appliances||[];const n=Math.max(2,A.length);const ARH=n<=2?17:n===3?15:n===4?13.5:n===5?12:10.5;
+  const wrap=(t,font,size,w)=>{const out=[];for(const para of sa(t).split('\n')){let line='';for(let word of para.split(' ')){while(font.widthOfTextAtSize(word,size)>w&&word.length>1){let i=word.length;while(i>1&&font.widthOfTextAtSize(word.slice(0,i),size)>w)i--;if(line){out.push(line);line=''}out.push(word.slice(0,i));word=word.slice(i)}const tt=line?line+' '+word:word;if(font.widthOfTextAtSize(tt,size)>w){out.push(line);line=word}else line=tt}out.push(line)}return out};
+  // cell: x, top, w, h (top-down coords)
+  const cell=(x,top,w,h,t,o={})=>{const fill=o.fill;page.drawRectangle({x,y:H-top-h,width:w,height:h,color:fill||undefined,borderColor:NAVY,borderWidth:0.5});if(t===undefined||t===null||t==='')return;
+    let size=o.size||6.3;const font=o.bold?B:F;let lines=wrap(String(t),font,size,w-4);const maxL=Math.max(1,Math.floor((h-2)/(size+1.2)));while(lines.length>maxL&&size>4.6){size-=0.3;lines=wrap(String(t),font,size,w-4)}lines=lines.slice(0,Math.max(1,Math.floor((h-2)/(size+1.2))));
+    const lh=size+1.2,tot=lines.length*lh;let ty=o.valign==='top'?top+size+1.5:top+(h-tot)/2+size-0.6;
+    lines.forEach(l=>{const tw=font.widthOfTextAtSize(l,size);const tx=o.align==='center'?x+(w-tw)/2:o.align==='right'?x+w-2-tw:x+2;page.drawText(l,{x:tx,y:H-ty,size,font,color:o.color||INK});ty+=lh})};
+  const head=(x,top,w,h,t,size)=>cell(x,top,w,h,t,{fill:NAVY,color:WHITE,align:'center',size:size||7,bold:true});
+  const red=v=>/^(Fail|No|ID|AR)$/.test(String(v));
+  // title + top info
+  page.drawText(sa(T.name.replace(/^Domestic landlord gas safety record$/,'Domestic Landlord / Homeowner Gas Safety Record').replace(/^Gas inspection record$/,'Domestic Homeowner Gas Safety Record').replace(/^Leisure industry landlord gas safety record$/,'Leisure Industry Landlord Gas Safety Record')),{x:M,y:H-34,size:14,font:B,color:NAVY});
+  page.drawRectangle({x:M,y:H-38,width:330,height:1.5,color:ORANGE});
+  const iy=42,ih=11;const iw=[92,150,70,190];let ix=M;
+  [[['Date:',1],[fd(r.date),0],['Ref:',1],[r.ref||'',0]],[['Gas Safe Reg No:',1],[r.gasSafe||s.gasSafe||'',0],['Serial no:',1],[r.no||'',0]]].forEach((row,ri)=>{ix=M;row.forEach(([t,l],ci)=>{cell(ix,iy+ri*ih,iw[ci],ih,t,{fill:l?LAB:null,bold:!l,size:6.5});ix+=iw[ci]})});
+  if(logo){const lh=66,lw=logo.width*lh/logo.height;page.drawImage(logo,{x:W-M-lw,y:H-12-lh,width:lw,height:lh})}
+  // three detail boxes
+  const g=6,bw=(CW-2*g)/3,by=90,rh=n<=3?13:11.5,lw0=62;
+  const box=(x,title,name,addr,phone)=>{head(x,by,bw,12,title);const {lines,pc}=splitAddr(addr);const rows=[['Name:',name],['Address:',lines[0]||''],['',lines[1]||''],['',lines.slice(2).join(', ')],['Postcode:',pc],['Contact Number:',phone]];
+    rows.forEach(([l,v],i)=>{const t=by+12+i*rh;cell(x,t,lw0,rh,l,{fill:LAB,size:6.2});cell(x+lw0,t,bw-lw0,rh,v,{size:6.5,bold:false})});
+    page.drawRectangle({x,y:H-(by+12+rh*4),width:lw0,height:rh*3,color:LAB,borderColor:NAVY,borderWidth:0.5});page.drawText('Address:',{x:x+2,y:H-(by+12+rh*1)-7.6,size:6.2,font:F,color:INK})};
+  box(M,'Details of Registered Business',s.company,s.address,s.phone);
+  box(M+bw+g,'Customer / Agent / Landlord Details',c.name,c.address,c.phone);
+  box(M+2*(bw+g),'Details of Site',r.occupier||'',(r.postcode&&!normPC(r.address).includes(normPC(r.postcode)))?(r.address+', '+fmtPC(r.postcode)):r.address,r.occPhone||'');
+  // appliance + inspection tables
+  const GAP=n<=3?11:8;const t3=by+12+rh*6+GAP,LW=CW*0.655,RX=M+LW+g,RW=CW-LW-g,arh=ARH;
+  head(M,t3,LW,12,'Appliance Details');
+  const aCols=[['',3],['Location',11],['Type',10],['Manufacturer',11],['Model',14],['Owned by Landlord',9],['Appliance Inspected?',10],['Flue Type',12]];
+  const tw=aCols.reduce((a,b)=>a+b[1],0);const aw=aCols.map(x=>x[1]/tw*LW);
+  let x=M;aCols.forEach(([t],i)=>{cell(x,t3+12,aw[i],16,t,{fill:LAB,align:'center',size:6.4});x+=aw[i]});
+  for(let i=0;i<n;i++){const a=A[i];const vals=a?[i+1,a.loc,a.type,a.make,a.model,a.owned||'Yes',a.inspected||'Yes',a.flue]:[i+1,'','','','','','',''];x=M;vals.forEach((v,j)=>{cell(x,t3+28+i*arh,aw[j],arh,v,{size:6.3,align:j===0?'center':undefined});x+=aw[j]})}
+  const t3b=t3+28+n*arh;head(M,t3b,LW,12,'Inspection Details');
+  const iCols=[['',3],['Operating pressure (mbar) or heat input (kW)',13],['Safety devices operating correctly?',10],['Satisfactory ventilation?',9],['Visual condition of flue & termination',10],['Flue operation checks',9],['Combustion analyser reading',9],['Was appliance serviced?',9],['Is appliance safe to use?',9],['Visual inspection only?',9]];
+  const tw2=iCols.reduce((a,b)=>a+b[1],0);const iw2=iCols.map(x=>x[1]/tw2*LW);
+  
+  {let xx=M;iCols.forEach(([t],i)=>{cell(xx,t3b+12,iw2[i],26,t,{fill:LAB,align:'center',size:6.2});xx+=iw2[i]})}
+  for(let i=0;i<n;i++){const a=A[i];const op=a?[a.pressure?a.pressure+' mbar':'',a.heat?a.heat+' kW':''].filter(Boolean).join(' / '):'';const rd=a?(rat(a,'High')||rat(a,'Low')||'N/A'):'';
+    const vals=a?[i+1,op,a.safety,a.vent,a.visFlue||'',a.flueTest,rd,a.serviced,a.safe,a.visualOnly||'No']:[i+1,'','','','','','','','',''];let xx=M;vals.forEach((v,j)=>{cell(xx,t3b+38+i*arh,iw2[j],arh,v,{size:6.3,align:j===0?'center':undefined,color:j===8&&red(v)?ORANGE:INK,bold:j===8&&red(v)});xx+=iw2[j]})}
+  const leftEnd=t3b+38+n*arh;
+  // final checks + notes
+  head(RX,t3,RW,12,'Final check results');
+  const fc=[['Outcome of gas tightness test',r.tightness],['Is the main protective equipotential bonding satisfactory?',r.bonding],['Is the emergency control accessible?',r.ecv],['Satisfactory visual inspection of gas installation pipework?',r.pipework],['CO alarm fitted and working?',r.alarm],['Smoke / fire alarm fitted and working?',r.smoke]];
+  const frh=Math.max(arh,15);const vw=36;fc.forEach(([l,v],i)=>{const t=t3+12+i*frh;cell(RX,t,RW-vw,frh,l,{fill:LAB,size:6.2});cell(RX+RW-vw,t,vw,frh,v||'',{size:6.4,align:'center',color:red(v)?ORANGE:INK,bold:red(v)})});
+  const nt=t3+12+fc.length*frh;head(RX,nt,RW,12,'Notes');const otherDef=[r.notes,r.defects].filter(Boolean).join('\n');cell(RX,nt+12,RW,Math.max(14,leftEnd-nt-12),otherDef,{size:6.3,valign:'top'});
+  // defects + combustion
+  const t4=leftEnd+GAP;const cbw=34,cbW=cbw*6,lwW=58,dw=(CW-cbW-lwW)/2;
+  head(M,t4,dw,30,'Defects Identified');head(M+dw,t4,dw,30,'Remedial Work Details');head(M+2*dw,t4,lwW,30,'Label & Warning Notice',6.5);
+  const cx=M+2*dw+lwW;head(cx,t4,cbW,10,'Combustion Performance Readings',6.5);head(cx,t4+10,cbw*3,9,'Low',6.3);head(cx+cbw*3,t4+10,cbw*3,9,'High',6.3);['CO','CO2','Ratio','CO','CO2','Ratio'].forEach((h,i)=>head(cx+i*cbw,t4+19,cbw,11,h,6.3));
+  for(let i=0;i<n;i++){const a=A[i]||{};const t=t4+30+i*arh;const nw=10;cell(M,t,nw,arh,i+1,{size:6.3,align:'center'});cell(M+nw,t,dw-nw,arh,a.defect||'',{size:6.2});cell(M+dw,t,dw,arh,a.action||'',{size:6.2});const wn=A[i]?(a.warn&&a.warn!=='None'?a.warn:'No'):'';cell(M+2*dw,t,lwW,arh,wn,{size:6.3,align:'center',color:/ID|AR/.test(wn)?ORANGE:INK,bold:/ID|AR/.test(wn)});
+    const cv=A[i]?[a.coLow||'N/A',a.co2Low||'N/A',rat(a,'Low')||'N/A',a.coHigh||'N/A',a.co2High||'N/A',rat(a,'High')||'N/A']:['','','','','',''];cv.forEach((v,j)=>cell(cx+j*cbw,t,cbw,arh,v,{size:6.2,align:'center'}))}
+  // sign-off row
+  const t5=t4+30+n*arh+GAP;const nbW=dw-6,sbW=(CW-nbW-g)/2,sx1=M+nbW+g,sx2=sx1+sbW;const sigH=n<=3?56:n<=4?46:38,lab=58;
+  page.drawRectangle({x:M,y:H-t5-12-sigH-22,width:nbW,height:12+sigH+22,color:NAVY});
+  const ntxt='Next Inspection Is Due Before:';const nd=r.nextDue?fd(r.nextDue):'';page.drawText(ntxt,{x:M+(nbW-F.widthOfTextAtSize(ntxt,10))/2,y:H-t5-30,size:10,font:F,color:WHITE});if(nd)page.drawText(sa(nd),{x:M+(nbW-B.widthOfTextAtSize(sa(nd),12))/2,y:H-t5-52,size:12,font:B,color:WHITE});
+  page.drawRectangle({x:M,y:H-t5-12-sigH-22,width:4,height:12+sigH+22,color:ORANGE});
+  const sigBlock=async(x,title,img,rowA,rowB)=>{head(x,t5,sbW,12,title);cell(x,t5+12,lab,sigH,'Signature:',{fill:LAB,valign:'top',size:6.2});cell(x+lab,t5+12,sbW-lab,sigH,'');
+    if(img&&/^data:image\/png;base64,/.test(img)){try{const im=await doc.embedPng(img);const sc=Math.min((sbW-lab-8)/im.width,(sigH-4)/im.height);page.drawImage(im,{x:x+lab+4,y:H-t5-12-sigH+2,width:im.width*sc,height:im.height*sc})}catch(e){}}
+    cell(x,t5+12+sigH,lab,11,rowA[0],{fill:LAB,size:6.2});cell(x+lab,t5+12+sigH,sbW-lab,11,rowA[1],{size:6.5});
+    const q=(sbW-lab)/2;cell(x,t5+23+sigH,lab,11,rowB[0],{fill:LAB,size:6.2});cell(x+lab,t5+23+sigH,q,11,rowB[1],{size:6.5});cell(x+lab+q,t5+23+sigH,28,11,'Date',{fill:LAB,size:6.2});cell(x+lab+q+28,t5+23+sigH,q-28,11,fd(r.date),{size:6.3})};
+  await sigBlock(sx1,'Record Issued By:',r.sig,['Gas Engineer',r.engineer],['Gas Safe Licence',r.licence||s.licence||'']);
+  await sigBlock(sx2,'Received By:',r.rsig,['Name',r.received],['Position',r.rposition||'Tenant']);
+  // statement + footer
+  const st='This record can be used to document the outcome of checks and tests required by The Gas Safety (Installation and Use) Regulations 1998 as amended by the Gas Safety (Installation and Use) (Amendment) Regulations 2018. Some of the outcomes are as a result of visual inspection only and are recorded where appropriate. Unless specifically recorded no detailed inspection of the flue lining, construction or integrity has been performed. Registered business / engineer details can be checked at www.gassaferegister.co.uk or by calling 0800 408 5500.';
+  let sy=t5+12+sigH+22+10;wrap(st,F,6,CW).forEach(l=>{page.drawText(l,{x:M,y:H-sy,size:6,font:F,color:GREY});sy+=7.2});
+  const ft=sa(s.company+(s.gasSafe?'  -  Gas Safe reg. '+s.gasSafe:'')+(s.phone?'  -  '+s.phone:''));page.drawText(ft,{x:(W-F.widthOfTextAtSize(ft,7))/2,y:14,size:7,font:F,color:GREY});
+  return await doc.save()}
+const pdfBytes=(k,sr)=>k==='rec'?buildRecPdf(sr[1]):buildPdf(sr[0]);
+
+let dlNS=null;
+async function doPdf(v){const[k,id]=v.split('|');const sr=specFor(k,id);if(!sr)return;toast('Making PDF…');try{const bytes=await pdfBytes(k,sr);const name=fileName(...sr);
+  if(!dlNS){toast('Downloading works when the app is opened in Claude');return}
+  await dlNS.save({filename:name,data:new Blob([bytes],{type:'application/pdf'})});toast('PDF saved')}catch(e){toast(e?.code==='cancelled'||e?.name==='AbortError'?'Download cancelled':'Could not make the PDF: '+(e?.message||e))}}
+const b64=bytes=>{let s='';const ch=0x8000;for(let i=0;i<bytes.length;i+=ch)s+=String.fromCharCode.apply(null,bytes.subarray(i,i+ch));return btoa(s)};
+function mailBox(v){const[k,id]=v.split('|');const sr=specFor(k,id);if(!sr)return;const c=cust(sr[1].customerId)||{};const m=$('#mailbox');if(!m)return;
+  m.innerHTML=`<div class="appl" style="margin-top:12px;padding:4px 12px 12px"><h3>Email this ${esc(k==='doc'?sr[0].title.toLowerCase():'form')}</h3><label for="mto">To</label><input id="mto" type="email" value="${esc(c.email||'')}" placeholder="customer@example.com"><label for="msub">Subject</label><input id="msub" value="${esc(sr[0].title+(sr[0].no?' '+sr[0].no:'')+' - '+S.settings.company)}"><label for="mbody">Message</label><textarea id="mbody">${esc(`Dear ${c.name||'customer'},\n\nPlease find your ${sr[0].title.toLowerCase()} attached.\n\nKind regards,\n${S.settings.engineer||''}\n${S.settings.company}${S.settings.phone?'\n'+S.settings.phone:''}`)}</textarea><div class="acts"><button class="btn p" data-a="sendMail" data-v="${esc(v)}">Create Gmail draft</button></div><p class="note" id="mres">Puts the email with the PDF attached in your Gmail drafts, ready for you to check and send.</p></div>`;m.scrollIntoView({block:'nearest'})}
+async function sendMail(v){const[k,id]=v.split('|');const sr=specFor(k,id);const res=$('#mres');const to=$('#mto').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to))return toast('Enter a valid email address');
+  if(!mcpNS){res.textContent='Email works when the app is opened in Claude.';return}res.textContent='Making the PDF and the draft…';
+  try{const bytes=await pdfBytes(k,sr);let content;if(bytes.length>700000){let fa=false;try{fa=!!(await mcpNS.listTools()).fileArgs}catch(e){}if(!fa){res.textContent='This PDF is too large to email from here. Download it and attach it in Gmail yourself.';return}content={$file:{data:new Blob([bytes],{type:'application/pdf'}),name:fileName(...sr),type:'application/pdf'}}}else content=b64(bytes);
+    const r=await mcpNS.callTool('Gmail','create_draft',{to:[to],subject:$('#msub').value,body:$('#mbody').value,attachments:[{filename:fileName(...sr),mimeType:'application/pdf',content}]},{cache:false});
+    const p=r.payload||{};const url=typeof p.viewUrl==='string'&&/^https:\/\//.test(p.viewUrl)?p.viewUrl:'';res.innerHTML='Draft ready in your Gmail. '+(url?`<a class="lnk" href="${esc(url)}" target="_blank" rel="noopener">Open it to send</a>`:'Open Gmail to send it.')}
+  catch(e){res.textContent=e?.code==='server_not_connected'?"Gmail isn't connected. Connect it in claude.ai Settings → Connectors.":e?.code==='needs_reauth'?'Gmail needs signing in again in claude.ai Settings → Connectors.':e?.code==='not_in_manifest'||e?.code==='approval_required'?'Gmail was not allowed. Tap the button again and choose Allow.':e?.code==='server_unavailable'||e?.code==='upstream_error'?'Gmail did not answer, so the draft may or may not exist. Check your Gmail drafts before trying again.':'Could not create the draft: '+String(e?.message||e?.code||e).slice(0,160)}}
+
+V.office=()=>{const m=[['formNew','rec','Create a new form'],['forms','drafts','View previous forms'],['newQuote','doc','Create a new quote'],['quotes','doc','View previous quotes'],['newInv','doc','Create a new invoice'],['invoices','doc','View previous invoices']];
+  return `${bar('Office')}<main><button class="search w" data-a="go" data-v="search" style="width:100%;border:0;font-weight:600;min-height:52px">${ic('search')}<span style="flex:1;text-align:start">Mega search</span></button>
+  <div class="g2" style="gap:10px">${m.map(([v,i,t])=>`<button class="tile" style="aspect-ratio:auto;min-height:104px" data-a="go" data-v="${v}">${ic(i,28)}<span>${t}</span></button>`).join('')}</div>
+  <div class="menu" style="margin-top:10px">${[['settings','set','Personal and business details'],['customers','cust','Manage and add customers'],['reminders','bell','Reminders']].map(([v,i,t])=>`<button class="mi" data-a="go" data-v="${v}">${ic(i)}<span>${t}</span></button>`).join('')}</div></main>`};
+V.toolbox=()=>`${bar('Tool Box')}<main><div class="menu">${[['manuals','book','Manuals'],['contacts','phone','Technical contacts'],['reminders','bell','Business reminders'],['bot','bot','Boiler Bot']].map(([v,i,t])=>`<button class="mi" data-a="go" data-v="${v}">${ic(i)}<span>${t}</span></button>`).join('')}</div></main>`;
+
+V.search=()=>`${bar('Mega search')}<main><input id="ms" type="search" placeholder="Search customers, addresses, jobs, forms, invoices" value="${esc(ui.ms)}" aria-label="Search everything"><div id="msr" style="margin-top:12px">${searchRes()}</div></main>`;
+function searchRes(){const q=ui.ms.trim().toLowerCase();if(q.length<2)return '<div class="note">Type at least 2 letters.</div>';const hit=(...a)=>a.join(' ').toLowerCase().includes(q);
+  const c=S.customers.filter(x=>hit(x.name,x.phone,x.email,x.address,x.props));const j=S.jobs.filter(x=>hit(cname(x.customerId),x.address,x.type,x.notes));const fm=allForms().filter(x=>hit(x._n,x.no,cname(x.customerId),x.address));const d=S.docs.filter(x=>hit(x.no,cname(x.customerId),...(x.items||[]).map(i=>i.desc)));
+  const sec=(t,a,fn)=>a.length?`<div class="sec">${t} (${a.length})</div>${a.slice(0,20).map(fn).join('')}`:'';
+  const out=sec('Customers',c,x=>`<button class="item" data-a="go" data-v="cust" data-p="${x.id}"><div class="t">${esc(x.name)}</div><div class="m">${esc(x.address||'')}</div></button>`)+sec('Jobs',j,jobItem)+sec('Forms',fm,formItem)+sec('Quotes and invoices',d,x=>`<button class="item" data-a="go" data-v="docView" data-p="${x.id}"><div class="t">${esc(x.no)} · ${esc(cname(x.customerId))}</div><div class="m">${gbp(docTotals(x).total)}</div></button>`);
+  return out||'<div class="empty">Nothing found.</div>'}
+
+const MAKERS=['Alpha','ATAG','Baxi','Biasi','Ferroli','Glow-worm','Halstead','Hamworthy','Heatline','Hermann','Ideal','Immergas','Intergas','Johnson & Starley','Keston','Main','Navien','Potterton','Ravenheat','Remeha','Saunier Duval','Vaillant','Viessmann','Vokera','Worcester Bosch'];
+const gsearch=q=>'https://www.google.com/search?q='+encodeURIComponent(q);
+V.manuals=()=>`${bar('Manuals')}<main><div class="search"><input id="gc" placeholder="GC number or model" aria-label="GC number or model"><button class="btn" data-a="gcFind" style="background:#fff;color:#0c0e10">Find</button></div>
+  ${S.manuals.length?`<div class="sec" style="margin-top:4px">Saved manuals</div>${S.manuals.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(m=>`<div class="item" style="display:flex;align-items:center;justify-content:space-between;gap:10px"><div><div class="t">${esc(m.name)}</div>${/^https:\/\//.test(m.url)?`<a class="lnk" href="${esc(m.url)}" target="_blank" rel="noopener">Open manual</a>`:''}</div><button class="ib" data-a="delManual" data-v="${m.id}" aria-label="Remove ${esc(m.name)}">${ic('x',20)}</button></div>`).join('')}`:''}
+  <div class="acts" style="margin-top:8px"><button class="btn w" data-a="go" data-v="manual">+ Save a manual link</button></div>
+  <div class="sec">Find by manufacturer</div><p class="note" style="margin-top:0">Opens a search for that make's installation and servicing manuals.</p>${MAKERS.map(m=>`<a class="item" style="text-decoration:none;color:inherit" href="${gsearch(m+' boiler installation and servicing manual pdf')}" target="_blank" rel="noopener"><div class="row" style="justify-content:space-between"><span class="t">${esc(m)}</span><span class="m">Search ›</span></div></a>`).join('')}</main>`;
+V.manual=()=>{if(!E)E={id:uid(),name:'',url:''};return `${bar('Save a manual')}<main>${f('name','Name, e.g. Ideal Logic Combi 30 installation')}${f('url','Link to the manual (https://…)','url')}<div class="acts"><button class="btn p" data-a="saveManual">Save</button></div></main>`};
+
+const STARTER=[["ADEY", "01242 546717"], ["Advance Appliances", "01543 377723"], ["Alpha", "0344 871 8760"], ["Altecnic", "01785 218200"], ["Andrews", "0345 070 1057"], ["Anton by Crowcon", "01235 557780"], ["AO Smith", "01252 551540"], ["AquaHot", "01751 411965"], ["Ariston", "0333 240 7777"], ["Arroll", "028 9036 5725"], ["Atag", "0800 680 0100"], ["Baxi", "0330 678 0917"], ["Be Modern", "0191 455 3571"], ["BFM", "01782 339000"], ["Biasi", "01922 714636"], ["BoilerMag", "0114 225 0624"], ["Bristan", "0330 026 6273"], ["Buderus", "0330 123 3004"], ["Bullfinch", "0121 765 2000"], ["Burley", "01572 756956"], ["BWT Water", "01494 838100"], ["Certikin", "01993 777200"], ["Combat", "0121 506 7700"], ["Conex Banninger", "0121 557 2831"], ["Coram Showers", "01460 256080"], ["Crystal Fires", "0151 521 3222"], ["DAB", "0333 777 5010"], ["Daikin", "01932 879277"], ["Danfoss", "0330 808 6888"], ["Delta Dore", "020 7660 2919"], ["Dimplex", "0344 879 3588"], ["Dovre", "01392 261950"], ["Drayton", "0333 600 0622"], ["ECA", "0800 640 9988"], ["Ecoflam", "01905 788010"], ["Ekofires", "01202 588638"], ["Elco", "01268 546772"], ["Elnur UK", "01942 670119"], ["EOGB", "01480 477066"], ["Fernox", "0330 100 7750"], ["Ferroli", "0330 205 0005"], ["Flavel", "01782 339039"], ["Flexiheat", "01202 822221"], ["Focal Point", "01202 499330"], ["Gas Safe Register", "0800 408 5577"], ["Gastite", "01509 508939"], ["Gazco", "01392 261950"], ["Geberit", "01926 516800"], ["Gledhill Cylinders", "01253 474550"], ["Global Fires", "01782 339000"], ["Glow-worm", "01773 828300"], ["Grant UK", "01380 736920"], ["Grundfos", "01525 850000"], ["Hamworthy", "01202 662505"], ["Heatline", "0330 100 3150"], ["Heatmiser", "01254 669090"], ["Heatrae Sadia", "0344 871 1535"], ["Hive", "0333 202 9614"], ["Honeywell", "0300 130 1299"], ["Horstmann", "01225 423111"], ["Hoval", "01636 672711"], ["HRM", "01953 455400"], ["Ideal", "01482 498663"], ["Impey", "01460 256080"], ["Intatec", "01889 272180"], ["Intergas", "01527 888000"], ["Johnson & Starley", "01604 762881"], ["Joule Cylinders", "0330 808 8488"], ["Kamco", "01727 875020"], ["Kane", "01707 384810"], ["Keston", "01482 443005"], ["Kinder Fires", "01782 339039"], ["Kingspan", "0345 260 0258"], ["Kohlangaz", "01782 339000"], ["Legend Fires", "01254 695244"], ["Lochinvar", "01295 269981"], ["Main", "0344 871 1545"], ["Malvern", "01684 893777"], ["McDonald", "01592 611123"], ["Mikrofill", "0345 260 6020"], ["Mira Showers", "0800 001 4040"], ["Mitsubishi", "01707 276100"], ["MM Collection", "01782 339039"], ["Morco", "01482 325456"], ["Myson", "0330 041 5474"], ["National Grid (EMERGENCY)", "0800 111 999"], ["Navien UK", "0344 332 2323"], ["Neomitis", "020 7125 0236"], ["Nest", "0808 169 2307"], ["New Team Pumps", "0843 658 0062"], ["NovusPay", "0333 339 3930"], ["Nu-Flame", "020 8254 6802"], ["Nu-Way", "01905 794331"], ["Oso", "0191 482 0800"], ["Panasonic", "01707 378670"], ["Pegler Yorkshire", "01302 560560"], ["Phoenix Boiler Finance", "01923 333256"], ["Polypipe", "01709 772200"], ["Portway", "01782 339039"], ["Potterton", "0330 678 0917"], ["Potterton Commercial", "0345 070 1057"], ["Powrmatic", "01460 53535"], ["Pure Glow", "01384 893060"], ["Regin Products Ltd", "01480 412415"], ["Remeha", "0330 678 0140"], ["Reznor", "01384 489700"], ["Rhino Trade Insurance", "0116 243 7904"], ["Riello", "01480 432144"], ["Rinnai", "0300 373 0660"], ["Robinson Willey", "0344 879 3586"], ["Rothenberger", "01536 310300"], ["Rothenberger UK", "01536 310300"], ["Salamander Pumps", "0191 516 2002"], ["Salus Controls", "01226 323961"], ["Sangamo", "01527 515150"], ["Sanha", "01628 819245"], ["Santon", "0344 871 1535"], ["Scalemaster Ltd", "01785 811636"], ["Schwank", "020 8641 3900"], ["Secomak", "020 8732 1300"], ["Sentinel", "01928 704330"], ["Siemens", "0344 892 8999"], ["Sime", "0345 901 1114"], ["Space-Ray", "01473 830551"], ["Spirotech", "020 8451 3344"], ["Stelrad", "0800 876 6813"], ["Stiebel Eltron", "0151 346 2301"], ["Stokvis", "020 8783 3050"], ["Stovax", "01392 261950"], ["Strebel", "01276 685422"], ["Stuart Turner Pumps", "01491 572655"], ["Surestop", "0121 280 1685"], ["Telford Cylinders", "01952 257961"], ["Testo", "01420 544433"], ["TPI", "01293 530196"], ["Tracpipe", "01295 676670"], ["Trianco", "0114 257 2300"], ["Triton", "024 7637 2222"], ["UK Cylinders", "0333 032 9650"], ["Vaillant", "0330 100 3481"], ["Valor", "0344 879 3588"], ["Viessmann", "01952 675000"], ["Vokera", "01727 744028"], ["Warmflow", "01952 607750"], ["Wilo", "01283 523000"], ["WinterWarm", "01925 765799"], ["Worcester Bosch", "0330 123 3366"], ["Zip Water", "0845 600 5005"]];
+V.contacts=()=>`${bar('Technical contacts')}<main><input id="cq" type="search" placeholder="Search contacts" value="${esc(ui.cq||'')}" aria-label="Search contacts"><div id="clist" style="margin-top:12px">${conList()}</div>${S.contacts.length<STARTER.length?`<div class="acts"><button class="btn w" data-a="starter">Add the ${STARTER.length} manufacturer contacts${S.contacts.length?' (adds any missing)':''}</button></div>`:''}</main><button class="fab" data-a="go" data-v="contact">+ Contact</button>`;
+function conList(){const q=(ui.cq||'').toLowerCase();const l=S.contacts.filter(c=>!q||(c.name+' '+c.phone+' '+(c.notes||'')).toLowerCase().includes(q)).sort((a,b)=>a.name.localeCompare(b.name));return l.length?l.map(c=>`<div class="item" style="display:flex;align-items:center;justify-content:space-between;gap:10px"><div><div class="t">${esc(c.name)}</div><a class="lnk" href="tel:${esc(String(c.phone).replace(/[^\d+]/g,''))}">${esc(c.phone)}</a>${c.notes?`<div class="m">${esc(c.notes)}</div>`:''}</div><button class="ib" data-a="go" data-v="contact" data-p="${c.id}" aria-label="Edit ${esc(c.name)}">${ic('set',20)}</button></div>`).join(''):`<div class="empty">${S.contacts.length?'No matches.':'No contacts yet.'}</div>`}
+V.contact=id=>{if(!E)E=clone(S.contacts.find(c=>c.id===id)||{id:uid(),name:'',phone:'',notes:''});const isNew=!S.contacts.find(c=>c.id===E.id);return `${bar(isNew?'New contact':E.name)}<main>${f('name','Company or department')}${f('phone','Phone','tel')}${f('notes','Notes, e.g. opening hours')}${!isNew&&E.phone?`<p><a class="lnk" href="tel:${esc(E.phone.replace(/\s/g,''))}">Call ${esc(E.phone)}</a></p>`:''}<div class="acts"><button class="btn p" data-a="saveContact">Save</button>${isNew?'':`<button class="btn d" data-a="del" data-v="contacts">Delete</button>`}</div></main>`};
+
+V.reminders=()=>{const t=today();const l=S.reminders.slice().sort((a,b)=>(a.done-b.done)||(a.date||'').localeCompare(b.date||''));const due=S.records.filter(r=>r.status==='Complete'&&r.nextDue&&r.nextDue<=addDays(t,60)).sort((a,b)=>a.nextDue.localeCompare(b.nextDue));
+  return `${bar('Reminders')}<main>${l.length?l.map(r=>`<button class="item" data-a="go" data-v="reminder" data-p="${r.id}" style="${r.done?'opacity:.55':''}"><div class="row" style="justify-content:space-between"><div class="t">${esc(r.title)}</div>${r.done?stChip('Done'):r.date&&r.date<t?'<span class="chip red">Overdue</span>':''}</div><div class="m">${esc(fd(r.date))}${r.notes?' · '+esc(r.notes):''}</div></button>`).join(''):'<div class="empty">No reminders yet, e.g. Gas Safe renewal, van MOT, insurance.</div>'}
+  <div class="sec">Gas safety checks due in 60 days</div>${due.length?due.map(r=>`<button class="item" data-a="go" data-v="recView" data-p="${r.id}"><div class="t">${esc(r.address)}</div><div class="m">${esc(cname(r.customerId))} · due ${esc(fd(r.nextDue))}</div></button>`).join(''):'<div class="note">None due.</div>'}</main><button class="fab" data-a="go" data-v="reminder">+ Reminder</button>`};
+V.reminder=id=>{if(!E)E=clone(S.reminders.find(r=>r.id===id)||{id:uid(),title:'',date:addDays(today(),7),notes:'',done:false});const isNew=!S.reminders.find(r=>r.id===E.id);return `${bar(isNew?'New reminder':'Reminder')}<main>${f('title','What')}${f('date','When','date')}${f('notes','Notes','area')}<div class="acts"><button class="btn p" data-a="saveRem">Save</button>${isNew?'':`<button class="btn" data-a="doneRem">${E.done?'Mark not done':'Mark done'}</button><button class="btn d" data-a="del" data-v="reminders">Delete</button>`}</div></main>`};
+
+V.bot=()=>`${bar('Boiler Bot')}<main><p class="note" style="margin-top:0">Ask about fault codes, symptoms or parts. Answers come from Claude and the web, so always check them against the manufacturer's instructions. If someone smells gas, call the National Gas Emergency line on 0800 111 999.</p><div id="chat"></div>${sampler?`<form class="chatbar" id="botf"><input id="bq" placeholder="e.g. Worcester Greenstar EA 229 fault" aria-label="Ask Boiler Bot" autocomplete="off"><button class="btn p" type="submit">Ask</button></form>`:'<p class="note">Boiler Bot works when the app is opened in Claude while you are signed in.</p>'}</main>`;
+function renderChat(){const c=$('#chat');if(!c)return;c.textContent='';for(const m of ui.bot){const d=document.createElement('div');d.className='msg '+(m.role==='user'?'u':'a');d.textContent=m.content;if(m.sources?.length){const s=document.createElement('span');s.className='src';s.append('Sources:');for(const x of m.sources){if(!/^https?:\/\//.test(x.url||''))continue;const a=document.createElement('a');a.href=x.url;a.target='_blank';a.rel='noopener';a.textContent=x.title||x.url;s.append(a)}d.append(s)}c.append(d)}const last=c.lastElementChild;if(last)last.scrollIntoView({block:'nearest'})}
+async function ask(q){if(!sampler||!q)return;ui.bot.push({role:'user',content:q});const a={role:'assistant',content:'Thinking…'};ui.bot.push(a);renderChat();
+  const intro=`You are Boiler Bot, helping a Gas Safe registered heating engineer in the UK who works for ${S.settings.company}. Answer briefly and practically: what the fault or code means, likely causes, and the checks to do in order, naming parts. For fault codes, say which manufacturer and model range the code applies to. Never suggest bypassing or disabling a safety device. If there is a smell of gas or suspected carbon monoxide, say to follow the Gas Industry Unsafe Situations Procedure and call 0800 111 999. Say when something must be checked against the manufacturer's instructions. Plain text only, no markdown.\n\nQuestion: `;
+  const msgs=ui.bot.filter(m=>m!==a).map((m,i)=>({role:m.role,content:i===0?intro+m.content:m.content}));
+  try{const r=await sampler(msgs,{webSearch:ui.web,cache:false,onText:({text})=>{a.content=text;renderChat()}});a.content=r.text;a.sources=r.sources||[]}catch(e){a.content=e.code==='rate_limited'?'Too many questions just now. Try again in a minute.':e.code==='not_granted'?'Boiler Bot was not allowed to use Claude.':'Boiler Bot could not answer: '+(e.message||e.code||e)}renderChat()}
+
+V.tools=()=>{if(!E)E={meter:'Metric (m³)',vol:'0.01',secs:'36',cv:'39.5',kw:'24',mt:'U6 / G4',p15:'',p22:'8',p28:'',p35:'',vk:'',vt:'Open flue',room:'5 to 10 m³',ppm:'250'};
+  return `${bar('Tools')}<main><div class="sec" style="margin-top:4px">Gas rate calculator</div><label>Meter type</label>${seg('meter',['Metric (m³)','Imperial (ft³)'])}<div class="g3">${f('vol',E.meter.startsWith('M')?'Volume (m³)':'Volume (ft³)','number')}${f('secs','Time (seconds)','number')}${f('cv','CV (MJ/m³)','number')}</div><div class="calc" id="rate"></div>
+  <p class="note">Assumes the calorific value above (39.5 MJ/m³ is a typical figure for UK natural gas; check your supplier's figure) and a gross-to-net ratio of 1.11. Always check against the manufacturer's data plate.</p>
+  <div class="sec">kW to BTU/h</div>${f('kw','Kilowatts','number')}<div class="calc" id="btu"></div>
+  <div class="sec">Installation volume and purge</div>${f('mt','Meter','select',undefined,{list:['U6 / G4','E6 (ultrasonic)','No meter']})}<div class="g2">${f('p15','15 mm copper (m)','number')}${f('p22','22 mm copper (m)','number')}${f('p28','28 mm copper (m)','number')}${f('p35','35 mm copper (m)','number')}</div><div class="calc" id="iv"></div>
+  <p class="note">Uses the meter and pipe volumes from IGEM/UP/1B (U6 0.008 m³, E6 0.0024 m³; per metre 15 mm 0.00014, 22 mm 0.00032, 28 mm 0.00054, 35 mm 0.00084 m³). The purge figure is a 1.5 × installation volume guide. Check against your copy of IGEM/UP/1B.</p>
+  <div class="sec">Ventilation</div>${f('vt','Appliance','select',undefined,{list:['Open flue','Flueless cooker','Room sealed'],rr:1})}${E.vt==='Open flue'?f('vk','Net heat input (kW)','number'):E.vt==='Flueless cooker'?f('room','Room volume','select',undefined,{list:['Under 5 m³','5 to 10 m³','Over 10 m³']}):''}<div class="calc" id="vent" style="grid-template-columns:1fr"></div>
+  <p class="note">A guide to BS 5440-2 for appliances in a room, not a compartment. Always follow the manufacturer's instructions.</p>
+  <div class="sec">Water hardness</div>${f('ppm','Hardness (ppm or mg/l as CaCO3)','number')}<div class="calc" id="ppmr"></div></main>`};
+function liveTools(){const v=+E.vol||0,t=+E.secs||0,cv=+E.cv||0;let m3h=t?v*3600/t:0;if(E.meter.startsWith('I'))m3h*=0.0283168;const g=m3h*cv/3.6;const r=$('#rate');if(r)r.innerHTML=`<div><span>Gross heat input</span><b>${g.toFixed(2)} kW</b></div><div><span>Net heat input</span><b>${(g/1.11).toFixed(2)} kW</b></div><div><span>Gas rate</span><b>${m3h.toFixed(3)} m³/h</b></div><div><span>Gas rate</span><b>${(m3h/0.0283168).toFixed(1)} ft³/h</b></div>`;const iv=$('#iv');if(iv){const mv={'U6 / G4':0.008,'E6 (ultrasonic)':0.0024,'No meter':0}[E.mt]||0;const pv=(+E.p15||0)*0.00014+(+E.p22||0)*0.00032+(+E.p28||0)*0.00054+(+E.p35||0)*0.00084;const t=mv+pv;iv.innerHTML=`<div><span>Installation volume</span><b>${t.toFixed(4)} m³</b></div><div><span>Pipework only</span><b>${pv.toFixed(4)} m³</b></div><div><span>Purge volume guide</span><b>${(t*1.5).toFixed(4)} m³</b></div><div><span>In litres</span><b>${(t*1500).toFixed(1)} L</b></div>`}
+  const vn=$('#vent');if(vn){let o;if(E.vt==='Open flue'){const k=+E.vk||0;o=k?k<=7?'<b>No extra vent</b><span>Up to 7 kW net needs no purpose-provided vent (check the manufacturer\'s instructions)</span>':`<b>${Math.ceil((k-7)*5)} cm²</b><span>free area: 5 cm² for each kW net over 7 kW</span>`:'<span>Enter the net heat input</span>'}else if(E.vt==='Flueless cooker'){o={'Under 5 m³':'<b>100 cm²</b><span>free area, plus an openable window or similar</span>','5 to 10 m³':'<b>50 cm²</b><span>free area (none if the room has a door straight outside), plus an openable window</span>','Over 10 m³':'<b>No vent</b><span>needed, but the room must have an openable window or similar</span>'}[E.room]}else o='<b>No room vent</b><span>needed for room-sealed appliances; compartments have their own rules</span>';vn.innerHTML=`<div>${o}</div>`}
+  const pp=$('#ppmr');if(pp){const v=+E.ppm||0;pp.innerHTML=`<div><span>Degrees Clark</span><b>${(v/14.25).toFixed(1)} °e</b></div><div><span>German degrees</span><b>${(v/17.85).toFixed(1)} °dH</b></div><div><span>French degrees</span><b>${(v/10).toFixed(1)} °fH</b></div><div><span>Grains per gallon (US)</span><b>${(v/17.12).toFixed(1)}</b></div>`}
+  const b=$('#btu');if(b)b.innerHTML=`<div><span>BTU per hour</span><b>${Math.round((+E.kw||0)*3412.14).toLocaleString('en-GB')}</b></div><div><span>Kilowatts</span><b>${(+E.kw||0)}</b></div>`}
+
+V.settings=()=>{if(!E)E=clone(S.settings);return `${bar('Settings')}<main><fieldset><legend>Company</legend>${f('company','Company name')}${f('address','Business address','area')}<div class="g2">${f('phone','Phone','tel')}${f('email','Email','email')}</div></fieldset>
+  <fieldset><legend>Registration numbers</legend><div class="g2">${f('gasSafe','Gas Safe registration no.')}${f('companyNo','Company number')}${f('oftecCompany','OFTEC company number')}${f('oftecTech','OFTEC technician licence')}</div></fieldset>
+  <fieldset><legend>Engineer</legend><div class="g2">${f('engineer','Engineer name')}${f('licence','Gas Safe licence (ID card) no.')}</div>${sigBox('sig','Saved signature (added to every new form)')}</fieldset>
+  <fieldset><legend>Google Calendar bookings</legend>${f('gcalId','Calendar ID (leave as primary for your main calendar)')}${f('gcalFilter','Only bring in events whose title contains (optional)')}<p class="note">Leave this blank to bring in every timed event. If your booking page gives events a set title, such as "Heat It booking", put that here.</p></fieldset>
+  <fieldset><legend>Invoices</legend><div class="g2">${f('vat','Default VAT %','number')}${f('terms','Payment due (days after the invoice date)','number')}</div>${f('invTerms','Payment terms printed on quotes and invoices','area')}${f('vatNo','VAT number')}${f('bank','Bank details shown on invoices','area')}</fieldset>
+  <div class="acts"><button class="btn p" data-a="saveSet">Save settings</button></div>
+  <div class="sec">Data</div><p class="note">${db?'Saved to this app: anyone you share it with as a contributor can add and edit jobs.':'Saved in this browser only.'}</p><div class="acts"><button class="btn" data-a="export">Copy all data as JSON</button>${S.customers.length?'':'<button class="btn" data-a="sample">Add sample data</button>'}</div></main>`};
+
+function render(){const t=top_();$('#app').innerHTML=(V[t.v]||V.home)(t.p);if(t.v==='doc'){const x=$('#tot');if(x)x.innerHTML=totHtml(E)}if(t.v==='tools')liveTools();if(t.v==='bot')renderChat();if(t.v==='settings')sigPad();
+  if(t.v==='rec'||t.v==='form'){const fs=[...document.querySelectorAll('main fieldset.st')],n=fs.length;ui.step=Math.max(0,Math.min(ui.step,n-1));fs.forEach((x,i)=>x.hidden=i!==ui.step);
+    $('main').insertAdjacentHTML('afterbegin',`<div class="prog"><div class="note">Section ${ui.step+1} of ${n} · ${esc(fs[ui.step].querySelector('legend').textContent)}</div><div class="pb"><i style="width:${(ui.step+1)/n*100}%"></i></div></div>`);
+    fs[ui.step].insertAdjacentHTML('afterend',`<div class="wnav">${ui.step?'<button class="btn" data-a="step" data-v="-1">Back</button>':''}<button class="btn" data-a="saveDraft">Save draft</button>${ui.step<n-1?'<button class="btn p" data-a="step" data-v="1">Next</button>':''}</div>`);
+    document.querySelectorAll('.fin').forEach(x=>x.hidden=ui.step<n-1);sigPad()}}
+function sigPad(){document.querySelectorAll('canvas.sig[data-k]').forEach(c=>{if(c.closest('[hidden]'))return;const k=c.dataset.k;const r=c.getBoundingClientRect();if(!r.width)return;const dp=devicePixelRatio||1;c.width=r.width*dp;c.height=r.height*dp;const x=c.getContext('2d');x.scale(dp,dp);x.lineWidth=2.2;x.lineCap='round';x.lineJoin='round';x.strokeStyle='#0c0e10';
+  const cur=getP(E,k);if(cur&&String(cur).startsWith('data:image/png')){const im=new Image();im.onload=()=>x.drawImage(im,0,0,r.width,r.height);im.src=cur}
+  let dn=false;const pt=e=>{const b=c.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+  c.onpointerdown=e=>{dn=true;c.setPointerCapture(e.pointerId);const[a,b]=pt(e);x.beginPath();x.moveTo(a,b)};
+  c.onpointermove=e=>{if(!dn)return;const[a,b]=pt(e);x.lineTo(a,b);x.stroke()};
+  c.onpointerup=c.onpointercancel=()=>{if(!dn)return;dn=false;setP(E,k,c.toDataURL('image/png'))}})}
+async function copy(t){try{await navigator.clipboard.writeText(t);toast('Copied')}catch(e){toast('Copy is blocked here')}}
+
+const A={
+  back,go:(v,b)=>{const p=b.dataset.p;if(v==='rec-new')return nav('rec');if(v==='doc-new')return nav('doc');if(v==='newQuote')return nav('doc',{kind:'quote'});if(v==='newInv')return nav('doc',{kind:'invoice'});if(v==='quotes'||v==='invoices'){ui.docTab=v==='quotes'?'quote':'invoice';return nav('docs')}nav(v,p)},
+  step:v=>{ui.step+=+v;render();scrollTo(0,0)},
+  gcSync:()=>gcSync(true),
+  saveDraft:()=>top_().v==='rec'?A.saveRec('Draft'):A.saveForm('Draft'),
+  newForm:v=>{const p=top_().p||{};if(REC_TYPES[v])return swap('rec',{...p,variant:v});swap('form',{...p,type:v})},
+  saveForm:async v=>{if(v==='Complete'){if(!E.customerId)return toast('Choose the customer');if(!E.sig)return toast('Add your signature');if(!E.no)E.no=nextNo('forms',FORMS[E.type].pre,x=>x.type===E.type)}E.status=v;await put('forms',E);toast(v==='Complete'?'Form completed':'Draft saved');if(v==='Complete')swap('formView',E.id);else back()},
+  editForm:v=>swap('form',v),
+  openForm:v=>{const[k,id]=v.split('|');const col=k==='rec'?S.records:S.forms;const r=col.find(x=>x.id===id);nav(r?.status==='Complete'?(k==='rec'?'recView':'formView'):(k==='rec'?'rec':'form'),id)},
+  copyForm:v=>{const r=S.forms.find(x=>x.id===v),F=FORMS[r.type];copy(`${F.name.toUpperCase()} ${r.no}\n${S.settings.company}\nCustomer: ${cname(r.customerId)}\nAddress: ${r.address}\nDate: ${fd(r.date)}\n\n${F.secs.map(([t,fs])=>t+'\n'+fs.map(([k,l])=>l+': '+fval(r.v[k])).join('\n')).join('\n\n')}\n\nEngineer: ${r.engineer}, Gas Safe no. ${r.gasSafe}`)},
+  gcFind:()=>{const q=$('#gc').value.trim();if(!q)return toast('Type a GC number or model');const a=document.createElement('a');a.href=gsearch(q+' manual pdf');a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove()},
+  saveManual:async()=>{if(!E.name.trim())return toast('Add a name');if(!/^https:\/\//.test(E.url))return toast('The link must start with https://');await put('manuals',E);back()},
+  delManual:async v=>{await remove('manuals',v);render()},
+  saveContact:async()=>{if(!E.name.trim())return toast('Add a name');await put('contacts',E);back()},
+  starter:async()=>{const have=new Set(S.contacts.map(c=>c.name.toLowerCase()));let n=0;for(const[nm,p]of STARTER){if(have.has(nm.toLowerCase()))continue;await put('contacts',{id:uid(),name:nm,phone:p,notes:''});n++}toast(n+' contacts added');render()},
+  saveRem:async()=>{if(!E.title.trim())return toast('Say what the reminder is');await put('reminders',E);back()},
+  doneRem:async()=>{E.done=!E.done;await put('reminders',E);back()},
+  jobTab:v=>{ui.jobTab=v;render()},docTab:v=>{ui.docTab=v;render()},
+  calD:v=>{ui.calD=v;render()},calM:v=>{const[y,m]=ui.calM.split('-').map(Number);const d=new Date(y,m-1+(+v),1);ui.calM=d.getFullYear()+'-'+pad(d.getMonth()+1);render()},calNew:()=>nav('job',{date:ui.calD}),
+  seg:v=>{const[k,o]=v.split('|');setP(E,k,o);render()},
+  rmPhoto:(v,b)=>{if(!b.dataset.sure){b.dataset.sure=1;b.style.background='var(--red)';toast('Tap the × again to remove');return}E.photos.splice(+v,1);render()},
+  pcPick:v=>{E.address=v;const m=v.match(PCRE);E.postcode=m?(m[1]+' '+m[2]).toUpperCase():E.postcode;render()},
+  copyLL:()=>{const c=cust(E.customerId);if(!c)return;E.address=String(c.address||'').trim();{const m=E.address.match(PCRE);if(m)E.postcode=(m[1]+' '+m[2]).toUpperCase()}E.occupier=c.name||'';E.occPhone=c.phone||'';render();toast('Details copied')},
+  addCust:()=>{const t=top_();t.e=E;t.step=ui.step;t.wantCust=true;nav('cust')},
+  saveCust:async()=>{if(!E.name.trim())return toast('Add a name');const cid=E.id;await put('customers',E);toast('Customer saved');back();const t=top_();if(t.wantCust&&E){E.customerId=cid;delete t.wantCust;render()}},
+  saveJob:async()=>{if(!E.customerId&&!E.title)return toast('Choose a customer');await put('jobs',E);toast('Job saved');back()},
+  newFor:v=>{const id=E.id;nav(v,{customerId:id,kind:'quote'})},
+  jobTo:v=>{const j=E,c=cust(j.customerId);if(v==='rec')swap('formNew',{customerId:j.customerId,address:j.address,jobId:j.id});else swap('doc',{kind:'invoice',customerId:j.customerId,jobId:j.id,items:[{desc:j.type+(j.address?' at '+j.address:''),qty:1,price:''}]})},
+  del:async(v,b)=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to delete';return}await remove(v,E.id);toast('Deleted');stack.pop();if(['recView','docView','formView'].includes(top_().v))stack.pop();E=null;render()},
+  addApp:()=>{E.appliances.push(newApp());render()},rmApp:v=>{E.appliances.splice(+v,1);render()},clearSig:v=>{setP(E,v||'sig','');render()},
+  saveRec:async v=>{if(v==='Complete'){if(!E.customerId||!E.address)return toast('Choose the customer and property');if(!E.sig)return toast('Add your signature');if(!E.gasSafe)return toast('Add your Gas Safe number');if(!E.no)E.no=nextNo('records',recT(E).pre,x=>recT(x).pre===recT(E).pre);if(!E.nextDue)E.nextDue=addYear(E.date)}E.status=v;await put('records',E);toast(v==='Complete'?'Record completed':'Draft saved');if(v==='Complete')swap('recView',E.id);else back()},
+  editRec:v=>{E=null;swap('rec',v)},
+  pdf:v=>doPdf(v),email:v=>mailBox(v),sendMail:v=>sendMail(v),fBy:v=>{ui.fBy=v;render()},
+  dup:v=>{const[k,id]=v.split('|');const col=k==='rec'?S.records:S.forms;const r=col.find(x=>x.id===id);if(!r)return;const n=clone(r);Object.assign(n,{id:uid(),no:'',status:'Draft',date:today(),sig:S.settings.sig||'',rsig:'',nextDue:''});if('received' in n)n.received='';if('rname' in n)n.rname='';nav(k==='rec'?'rec':'form');E=n;render();toast('Copied as a new draft')},
+  toInvoice:v=>{const[k,id]=v.split('|');const col=k==='rec'?S.records:S.forms;const r=col.find(x=>x.id===id);if(!r)return;const nm=k==='rec'?recT(r).short:FORMS[r.type].name;nav('doc',{kind:'invoice',customerId:r.customerId,jobId:r.jobId||'',items:[{desc:nm+(r.no?' ('+r.no+')':'')+(r.address?' at '+r.address:''),qty:1,price:''}]})},
+  renewRec:v=>{const r=S.records.find(x=>x.id===v);const n=clone(r);Object.assign(n,{id:uid(),no:'',status:'Draft',date:today(),sig:S.settings.sig||'',rsig:'',received:'',defects:'',remedial:'',nextDue:'',notes:''});n.appliances.forEach(a=>{a.defect='';a.action='';a.warn='None';a.coLow=a.co2Low=a.coHigh=a.co2High=''});nav('rec');E=n;render()},
+  copyRec:v=>{const r=S.records.find(x=>x.id===v),s=S.settings;copy(`LANDLORD GAS SAFETY RECORD ${r.no}\n${s.company}\nLandlord: ${cname(r.customerId)}\nProperty: ${r.address}\nInspected: ${fd(r.date)}\nNext due: ${fd(r.nextDue)}\n\n${r.appliances.map((a,i)=>`${i+1}. ${a.loc} - ${[a.type,a.make,a.model].filter(Boolean).join(' ')} (${a.flue}) Pressure ${a.pressure||'-'} mbar. Safety devices ${a.safety}, ventilation ${a.vent}, flue ${a.flueTest}. Safe to use: ${a.safe}`).join('\n')}\n\nGas tightness: ${r.tightness}\nEmergency control: ${r.ecv}\nBonding: ${r.bonding}\nCO alarm: ${r.alarm}\n${r.defects?'Defects: '+r.defects+'\n':''}${r.remedial?'Remedial: '+r.remedial+'\n':''}\nEngineer: ${r.engineer}, Gas Safe no. ${r.gasSafe}`)},
+  addItem:()=>{E.items.push({desc:'',qty:1,price:''});render()},rmItem:v=>{E.items.splice(+v,1);if(!E.items.length)E.items.push({desc:'',qty:1,price:''});render()},
+  saveDoc:async()=>{if(!E.customerId)return toast('Choose a customer');if(!E.no)E.no=E.kind==='quote'?nextNo('docs','Q',d=>d.kind==='quote'):nextNo('docs','INV',d=>d.kind==='invoice');await put('docs',E);toast('Saved');swap('docView',E.id)},
+  editDoc:v=>swap('doc',v),
+  toInv:async v=>{const q=S.docs.find(x=>x.id===v);const n=clone(q);Object.assign(n,{id:uid(),kind:'invoice',no:nextNo('docs','INV',d=>d.kind==='invoice'),date:today(),status:'Draft',fromQuote:q.no});q.status='Accepted';await put('docs',q);await put('docs',n);ui.docTab='invoice';swap('docView',n.id);toast('Invoice '+n.no+' created')},
+  paid:async v=>{const d=S.docs.find(x=>x.id===v);d.status='Paid';await put('docs',d);render();toast('Marked as paid')},
+  copyDoc:v=>{const d=S.docs.find(x=>x.id===v),s=S.settings,t=docTotals(d);copy(`${d.kind==='quote'?'QUOTE':'INVOICE'} ${d.no}\n${s.company}\nDate: ${fd(d.date)}\nFor: ${cname(d.customerId)}\n\n${d.items.map(i=>`${i.desc}  ${i.qty} x ${gbp(i.price)} = ${gbp((+i.qty||0)*(+i.price||0))}`).join('\n')}\n\nSubtotal ${gbp(t.sub)}\nVAT ${gbp(t.vat)}\nTOTAL ${gbp(t.total)}${d.kind==='invoice'&&s.bank?'\n\nPay to: '+s.bank:''}`)},
+  saveSet:async()=>{Object.assign(S.settings,E);await saveSettings();toast('Settings saved');back()},
+  export:()=>copy(JSON.stringify({settings:S.settings,customers:S.customers,jobs:S.jobs,records:S.records,docs:S.docs},null,1)),
+  sample:async()=>{const t=today();const c=[{id:uid(),name:'Hollis Lettings',phone:'01632 960 118',email:'office@example.com',address:'14 Market Street, Leeds LS1 6DT',props:'Flat 2, 9 Harrow Road, Leeds LS6 2AB\n31 Kirkstall Lane, Leeds LS5 3BE',notes:'Landlord, 2 properties'},{id:uid(),name:'Priya Shah',phone:'07700 900 412',email:'',address:'6 Beech Grove, Otley LS21 1PQ',props:'',notes:''},{id:uid(),name:'Tom Wright',phone:'07700 900 873',email:'',address:'22 Mill Lane, Ilkley LS29 8RT',props:'',notes:'Dog in house'}];
+    for(const x of c)await put('customers',x);
+    const j=[{customerId:c[0].id,address:'Flat 2, 9 Harrow Road, Leeds LS6 2AB',date:t,time:'09:00',type:'Gas safety check',status:'Booked'},{customerId:c[1].id,address:c[1].address,date:t,time:'13:30',type:'Annual service',status:'Booked'},{customerId:c[2].id,address:c[2].address,date:addDays(t,2),time:'10:00',type:'Breakdown',status:'Booked'},{customerId:c[0].id,address:'31 Kirkstall Lane, Leeds LS5 3BE',date:addDays(t,-6),time:'11:00',type:'Repair',status:'Done'}];
+    for(const x of j)await put('jobs',{id:uid(),notes:'',...x});
+    await put('records',{id:uid(),no:'GSR-0001',status:'Complete',customerId:c[0].id,address:'31 Kirkstall Lane, Leeds LS5 3BE',date:addDays(t,-340),nextDue:addYear(addDays(t,-340)),appliances:[{loc:'Kitchen',type:'Boiler',make:'Worcester',model:'Greenstar 30i',flue:'Room sealed',pressure:'20',heat:'24',safety:'Pass',vent:'N/A',flueTest:'Pass',serviced:'Yes',safe:'Yes'},{loc:'Kitchen',type:'Hob',make:'Bosch',model:'PGP6B5',flue:'Flueless',pressure:'20',heat:'',safety:'N/A',vent:'Pass',flueTest:'N/A',serviced:'No',safe:'Yes'}],tightness:'Pass',ecv:'Pass',bonding:'Pass',alarm:'Pass',defects:'',remedial:'',engineer:S.settings.engineer||'Sample engineer',gasSafe:S.settings.gasSafe||'000000',sig:'',received:''});
+    await put('docs',{id:uid(),kind:'quote',no:'Q-0001',customerId:c[2].id,date:t,items:[{desc:'Supply and fit combi boiler',qty:1,price:'1850'},{desc:'System flush',qty:1,price:'280'}],vat:S.settings.vat??20,notes:'Sample quote',status:'Sent'});
+    toast('Sample data added');render()}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;e.preventDefault();A[b.dataset.a]?.(b.dataset.v,b)});
+document.addEventListener('change',e=>{if(e.target.id==='phin'&&E){const fs=[...e.target.files];e.target.value='';if(fs.length)addPhotos(fs)}});
+document.addEventListener('focusout',e=>{if(e.target.id==='pcq'&&E){const v=fmtPC(e.target.value);e.target.value=v;E.postcode=v}});
+document.addEventListener('submit',e=>{if(e.target.id==='botf'){e.preventDefault();const i=$('#bq');const q=i.value.trim();i.value='';ask(q)}});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='q'){ui.q=t.value;$('#list').innerHTML=custList();return}if(t.id==='ms'){ui.ms=t.value;$('#msr').innerHTML=searchRes();return}if(t.id==='cq'){ui.cq=t.value;$('#clist').innerHTML=conList();return}if(t.id==='fq'){ui.fq=t.value;$('#flist').innerHTML=formList();return}if(t.id==='pcq'){E.postcode=t.value;const r=$('#pcres');if(r)r.innerHTML=pcRes(t.value);return}if(['gc','bq','mto','msub','mbody'].includes(t.id))return;if(t.id==='pickAddr'){if(t.value){E.address=t.value;render()}return}if(!t.dataset.k||!E)return;setP(E,t.dataset.k,t.value);if(t.id==='pickAddr'){if(t.value){E.address=t.value;render()}return}if(t.hasAttribute('data-apptype')){const i=+t.dataset.k.split('.')[1],ap=E.appliances[i];Object.assign(ap,APP_RESET);ap.type=t.value;ap.flue=FLUELESS.test(t.value)?'Flueless':'';render();return}if(t.hasAttribute('data-loc')){const i=+t.dataset.k.split('.')[1],ap=E.appliances[i];if(t.value==='__other'){ap.loc='';ap.locOther=true}else{ap.locOther=false}render();return}const rm=t.dataset.k.match(/^appliances\.(\d+)\.co2?(Low|High)$/);if(rm){const a=E.appliances[+rm[1]],lh=rm[2];const el=document.getElementById('f-appliances.'+rm[1]+'.ratio'+lh);if(el)el.placeholder=ratio(a['co'+lh],a['co2'+lh]);return}if(t.hasAttribute('data-rr'))render();else if(top_().v==='doc'){$('#tot').innerHTML=totHtml(E)}else if(top_().v==='tools')liveTools()});
+render();
+
+(async()=>{if(!window.claude?.use)return;claude.use('downloads').then(d=>{dlNS=d}).catch(()=>{});claude.use('assets').then(a=>{assetsNS=a}).catch(()=>{});claude.use('mcp').then(m=>{if(!m)return;mcpNS=m;if(gcOn()){setTimeout(()=>gcSync(false),3000);setInterval(()=>{if(!document.hidden)gcSync(false)},5*60e3)}}).catch(()=>{});claude.use('sample').then(async x=>{if(!x)return;sampler=x;try{ui.web=!!(await x.limits())?.webSearch}catch(e){}if(top_().v==='bot')render()}).catch(()=>{});let d=null;try{d=await claude.use('db')}catch(e){}if(!d)return;db=d;for(const k of COLS){S[k]=[]}
+  const re=()=>{if(!EDIT.has(top_().v))render()};
+  for(const k of COLS){db.collection(k).onSnapshot(s=>{S[k]=s.docs.map(x=>({...x.data(),id:x.data().id||x.id}));re()},()=>{})}
+  db.doc('settings/company').onSnapshot(s=>{if(s.exists)S.settings={...S.settings,...s.data()};fixName();re()},()=>{});render()})();
+}
+</script>
+</body>
+</html>
