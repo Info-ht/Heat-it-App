@@ -55,6 +55,8 @@
     auth: { persistSession: true, autoRefreshToken: true }
   });
   window.heatitSupabase = sb;
+  // Ask the phone to keep the saved login, so Android doesn't clear it to free up space.
+  try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
 
   // Wait for a signed-in user before the app gets its database.
   let resolveUser; const userReady = new Promise(r => (resolveUser = r));
