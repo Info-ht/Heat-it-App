@@ -141,6 +141,15 @@
     const set = listeners.get(col); if (!set || !set.size) return;
     let rows;
     try { rows = await fetchCol(col); } catch (e) { set.forEach(l => l.err && l.err(e)); return; }
+    if (col === 'comms') {
+      const ids = rows.map(r => r.id);
+      if (seenComms) {
+        const fresh = rows.filter(r => !seenComms.has(r.id) && r.data && !r.data.done);
+        if (fresh.length) { const x = fresh[0].data; const lab = { missed: 'Missed call', sms: 'Text', whatsapp: 'WhatsApp', call: 'Call', outgoing: 'Call' }[x.type] || 'Message';
+          alertBooking({ title: lab + ' from ' + (x.name || x.from || 'unknown') }, fresh.length); }
+      }
+      seenComms = new Set(ids);
+    }
     if (col === 'jobs') {
       const req = rows.filter(r => r.data && r.data.status === 'Request').map(r => r.id);
       if (seenReq) {
@@ -154,10 +163,10 @@
       else l.cb(snap(rows));
     });
   }
-  let seenReq = null;
+  let seenReq = null, seenComms = null;
   function alertBooking(job, n) {
     const d = document.createElement('div'); d.className = 'toast'; d.style.bottom = '24px'; d.style.background = '#f5b301'; d.style.color = '#1a1300'; d.style.fontWeight = '600';
-    d.textContent = n > 1 ? n + ' new booking requests from your website' : 'New booking: ' + (job.title || 'website request');
+    d.textContent = n > 1 ? n + ' new updates' : (/^(Missed call|Text|WhatsApp|Call) from/.test(job.title || '') ? job.title : 'New booking: ' + (job.title || 'website request'));
     document.body.append(d); setTimeout(() => d.remove(), 6000);
     try { navigator.vibrate && navigator.vibrate([120, 60, 120]); } catch (e) {}
   }
