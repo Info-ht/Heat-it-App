@@ -202,6 +202,34 @@
     }
   };
 
+  // ---------- tap the logo to sync ----------
+  const st2 = document.createElement('style');
+  st2.textContent = '.hero .brand img{cursor:pointer;transition:transform .2s}.hero .brand img:active{transform:scale(.94)}.hero .brand img.syncing{animation:hxspin 1s linear infinite}@keyframes hxspin{to{transform:rotate(360deg)}}';
+  document.head.append(st2);
+  function say(t) { document.querySelectorAll('.toast').forEach(x => x.remove()); const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.append(d); setTimeout(() => d.remove(), 3500); }
+  let syncing = false;
+  async function syncNow(img) {
+    if (syncing) return; syncing = true; img && img.classList.add('syncing');
+    let msg = 'Up to date';
+    try {
+      const { data } = await sb.from(TABLE).select('data').eq('col', 'settings').eq('id', 'company').maybeSingle();
+      const st = (data && data.data) || {};
+      if (st.calKey && st.gcalIcal) {
+        const r = await fetch(cfg.supabaseUrl + '/functions/v1/gcal-import?key=' + encodeURIComponent(st.calKey), { method: 'POST' });
+        const j = await r.json().catch(() => ({}));
+        msg = j.ok ? (j.added ? j.added + ' new booking' + (j.added > 1 ? 's' : '') + ' from Google Calendar' : (j.updated ? j.updated + ' booking' + (j.updated > 1 ? 's' : '') + ' updated' : 'Up to date')) : (j.error || 'Calendar sync failed');
+      }
+      await Promise.all([...listeners.keys()].map(c => notify(c)));
+    } catch (e) { msg = 'Could not sync. Check your signal.'; }
+    img && img.classList.remove('syncing'); syncing = false; say(msg);
+  }
+  document.addEventListener('click', e => {
+    const img = e.target.closest && e.target.closest('.hero .brand img');
+    if (img) { e.preventDefault(); syncNow(img); }
+  });
+  new MutationObserver(() => { const i = document.querySelector('.hero .brand img:not([title])'); if (i) { i.title = 'Tap to sync'; i.setAttribute('role', 'button'); i.setAttribute('aria-label', 'Sync now'); } })
+    .observe(document.documentElement, { childList: true, subtree: true });
+
   // ---------- downloads ----------
   const downloads = {
     save: async ({ filename, data }) => {
